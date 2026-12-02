@@ -3,20 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sirih Gading Catering </title>
-<script>
-  const titleText = "Sirih Gading Catering";
-  let position = 0;
-  function animateTitle() {
-    document.title =
-      titleText.substring(position) +
-      "  |  " +
-      titleText.substring(0, position);
-
-    position = (position + 1) % titleText.length;
-  }
-  setInterval(animateTitle, 250);
-</script>
+<title>Sirih Gading Catering | Semi-intimate wedding specialist, Jabodetabek</title>
 <meta name="description" content="Sirih Gading Catering, spesialis pernikahan semi-intimate dengan paket all-in untuk area Jabodetabek sejak 2018. Wedding, corporate event, dan venue.">
 <meta property="og:title" content="Sirih Gading Catering">
 <meta property="og:description" content="Spesialis pernikahan semi-intimate dengan paket all-in untuk area Jabodetabek.">
@@ -123,7 +110,7 @@ main,footer{transition:opacity .26s}
 .lang-swap main,.lang-swap footer{opacity:0}
 .menu-btn{display:none;justify-self:end;background:none;border:0;color:inherit;cursor:pointer;padding:10px 0}
 .sheet{display:none}
-@media (max-width:1040px){
+@media (max-width:1180px){
   .top .wrap{grid-template-columns:1fr auto}
   .top .nav{display:none}
   .top .brand{text-align:left}
@@ -288,6 +275,123 @@ main,footer{transition:opacity .26s}
 @media (max-width:860px){.menu .wrap{grid-template-columns:1fr}.menu figure{max-width:460px}}
 @media (max-width:480px){.menu-grid{grid-template-columns:1fr}}
 
+/* our menu: tab dan daftar harga */
+.menu .wrap{display:block}
+.menu-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 48px;margin-bottom:clamp(28px,4vw,48px)}
+.menu-top h2{margin:10px 0 0}
+.menu-top>p{margin:0;max-width:40ch;opacity:.82}
+.tabs{display:flex;flex-wrap:wrap;gap:4px 38px;border-bottom:1px solid rgba(250,247,242,.22);margin-bottom:clamp(32px,4vw,56px)}
+.tabs button{background:none;border:0;border-bottom:1px solid transparent;margin-bottom:-1px;color:inherit;opacity:.6;padding:16px 0;cursor:pointer;transition:opacity .3s,color .3s,border-color .3s}
+.tabs button:hover{opacity:1}
+.tabs button[aria-selected="true"]{opacity:1;color:var(--emas-muda)}
+.tabs{position:relative}
+.tabs .ink{position:absolute;left:0;height:1px;background:var(--emas-muda);transition:transform .7s var(--ease),width .7s var(--ease),top .7s var(--ease);pointer-events:none}
+/* cahaya lembut yang bergerak pelan di latar menu */
+.menu{position:relative;overflow:hidden}
+.menu::before{content:"";position:absolute;width:70vw;height:70vw;left:-20vw;top:-25vw;border-radius:50%;background:radial-gradient(circle,rgba(229,207,169,.13),transparent 62%);animation:glow 22s ease-in-out infinite alternate;pointer-events:none}
+@keyframes glow{to{transform:translate(60vw,30vw) scale(1.25)}}
+.menu .wrap{position:relative;z-index:1}
+.mcard,.mgroup,.sgroup{animation:fadeup .9s var(--ease) both;animation-delay:calc(var(--i,0) * 90ms)}
+.mcard{position:relative;overflow:hidden;transition:background .5s,border-color .5s,transform .7s var(--ease),box-shadow .7s var(--ease)}
+.mcard:hover{transform:translateY(-8px);box-shadow:0 34px 60px -34px rgba(20,8,8,.75)}
+.mcard::before,.partner::before{content:"";position:absolute;inset:0;background:radial-gradient(480px circle at var(--mx,50%) var(--my,50%),rgba(229,207,169,.17),transparent 62%);opacity:0;transition:opacity .6s;pointer-events:none}
+.mcard:hover::before,.partner:hover::before{opacity:1}
+.mcard::after{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:var(--emas-muda);transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease)}
+.mcard:hover::after{transform:none}
+.mcard>*{position:relative}
+.msearch{display:flex;align-items:center;gap:20px;max-width:520px;margin-bottom:40px}
+.msearch input{flex:1}
+.msearch span{white-space:nowrap;color:var(--emas-muda)}
+.plist li{position:relative;align-items:center;transition:padding .45s var(--ease),background .45s}
+.plist li[hidden],.sgroup[hidden]{display:none}
+.plist li span:first-child{flex:1}
+.plist .add{flex:none;width:28px;height:28px;border:1px solid rgba(229,207,169,.5);border-radius:50%;background:none;color:var(--emas-muda);font:300 1.1rem/1 var(--body);cursor:pointer;opacity:0;transform:scale(.6);transition:opacity .35s,transform .45s var(--ease),background .3s,color .3s}
+.plist li:hover{padding-left:10px;padding-right:6px;background:rgba(250,247,242,.05)}
+.plist li:hover .add,.plist .add:focus-visible{opacity:1;transform:none}
+.plist .add:hover{background:var(--emas-muda);color:var(--marun)}
+@media (hover:none){.plist .add{opacity:1;transform:none}}
+.toast{position:fixed;left:50%;bottom:26px;z-index:70;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:var(--malam);color:var(--gading);padding:16px 24px;display:flex;gap:18px;align-items:center;box-shadow:0 18px 40px rgba(20,8,8,.4);transition:opacity .5s,transform .6s var(--ease);max-width:calc(100vw - 32px);font-size:.95rem}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast a{color:var(--emas-muda);white-space:nowrap;text-underline-offset:5px}
+.panel-m{animation:fadeup .7s var(--ease) both}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,28px)}
+.mcard{border:1px solid rgba(250,247,242,.22);padding:clamp(22px,2.6vw,40px);transition:background .5s,border-color .5s}
+.mcard:hover{background:rgba(250,247,242,.05);border-color:rgba(229,207,169,.6)}
+.mcard h3{font-size:1.75rem}
+.mcard .pr{font:300 2.4rem/1.1 var(--display);color:var(--emas-muda);margin:10px 0 24px}
+.mcard .pr small{font:400 .68rem/1 var(--body);letter-spacing:.2em;text-transform:uppercase;margin-left:8px;opacity:.85}
+.mcard h4{font:400 .68rem/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--emas-muda);margin:22px 0 10px}
+.mcard ul,.mgroup ul,.plist,.mnote{list-style:none;margin:0;padding:0}
+.mcard li,.mgroup li{padding:2px 0;opacity:.88;font-size:.97rem}
+.mcols{columns:4;column-gap:clamp(24px,3vw,52px)}
+.mgroup{break-inside:avoid;margin-bottom:34px}
+.mgroup h3,.sgroup h3{font:italic 300 1.45rem/1.2 var(--display);padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid rgba(250,247,242,.28)}
+.sgroup{margin-bottom:44px}
+.plist{columns:3;column-gap:clamp(24px,3vw,56px)}
+.plist li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px dotted rgba(250,247,242,.22);break-inside:avoid;font-size:.97rem}
+.plist li span:last-child{white-space:nowrap;color:var(--emas-muda)}
+.mnote{margin-top:34px;font-size:.92rem;opacity:.78;max-width:92ch;display:grid;gap:6px}
+.menu-cta{display:flex;flex-wrap:wrap;gap:20px 30px;align-items:center;margin-top:48px}
+.menu .menu-cta .btn{margin-top:0}
+@media (max-width:1000px){.cards3{grid-template-columns:1fr}.mcols{columns:2}.plist{columns:2}}
+@media (max-width:600px){.mcols{columns:1}.plist{columns:1}}
+
+/* simulasi pemesanan */
+.sim-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(28px,5vw,80px);align-items:start}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--garis);padding:4px;margin-bottom:38px}
+.seg button{font:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:0;padding:15px 26px;color:var(--abu);cursor:pointer;transition:background .4s var(--ease),color .4s}
+.seg button[aria-pressed="true"]{background:var(--marun);color:var(--gading)}
+.fld{margin-bottom:34px}
+.fld>.caps{display:block;color:var(--emas);margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-width:74px;border:1px solid var(--garis);background:none;padding:13px 16px;font:300 1.05rem var(--body);color:var(--tinta);cursor:pointer;transition:background .35s,color .35s,border-color .35s}
+.chips button:hover{border-color:var(--marun)}
+.chips button[aria-pressed="true"]{background:var(--marun);color:var(--gading);border-color:var(--marun)}
+.guest{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:20px}
+.guest input{width:150px}
+.guest span{color:var(--marun);font-size:.95rem}
+.pk{background:var(--pasir);padding:clamp(22px,3vw,38px);display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.pk h4{font:400 .68rem/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--marun);margin:0 0 12px}
+.pk ul{list-style:none;margin:0;padding:0;font-size:.97rem}
+.pk li{padding:2px 0}
+.sim .hint{font-size:.9rem;color:var(--abu);margin:18px 0 0;max-width:62ch}
+.sim .row{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
+.sim .row3{grid-template-columns:1fr auto}
+.sim select,.sim input{color:var(--tinta);color-scheme:light;border-bottom:1px solid var(--garis);background-image:linear-gradient(var(--marun),var(--marun));font-size:1rem}
+.step-n{display:inline-flex;align-items:center;border:1px solid var(--garis)}
+.step-n button{width:42px;height:46px;background:none;border:0;font:300 1.3rem/1 var(--body);color:var(--tinta);cursor:pointer;transition:background .3s}
+.step-n button:hover{background:var(--pasir)}
+.sim .step-n input{width:92px;font-size:1.05rem;height:46px;padding:0;border:0;text-align:center;background:none;-moz-appearance:textfield}
+.step-n input::-webkit-outer-spin-button,.step-n input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.stall-list{list-style:none;margin:18px 0 0;padding:0}
+.stall-list li{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--garis);animation:fadeup .5s var(--ease) both}
+.stall-list .x{background:none;border:0;font-size:1.5rem;line-height:1;color:var(--abu);cursor:pointer;padding:6px 8px}
+.stall-list .x:hover{color:var(--marun)}
+.sum{position:sticky;top:calc(var(--head) + 20px);background:var(--marun-tua);color:var(--gading);padding:clamp(26px,3vw,44px)}
+.sum .it{color:var(--emas-muda);margin-bottom:10px}
+.sum ul{list-style:none;margin:0;padding:0}
+.sum .lines li{display:flex;justify-content:space-between;gap:18px;padding:12px 0;border-bottom:1px solid rgba(250,247,242,.14);font-size:.97rem}
+.sum .lines small{display:block;opacity:.62;font-size:.86rem}
+.sum .lines b{font-weight:400;white-space:nowrap}
+.sum .lines .empty{opacity:.7}
+.sum .tot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;margin:26px 0 4px}
+.sum .tot .caps{color:var(--emas-muda)}
+.sum .tot b{font:300 clamp(2rem,3.2vw,2.9rem)/1 var(--display);color:var(--emas-muda);font-variant-numeric:tabular-nums}
+.sum .warn li{font-size:.9rem;color:var(--emas-muda);padding:6px 0 0}
+.sum .fine{font-size:.86rem;opacity:.72;margin:16px 0 24px}
+.sum .btn{width:100%;justify-content:center}
+@media (max-width:960px){.sim-grid{grid-template-columns:1fr}.sum{position:static}.pk{grid-template-columns:1fr}}
+@media (max-width:520px){.seg{display:flex}.seg button{flex:1;padding:15px 10px}.sim .row{grid-template-columns:1fr}.stall-list li{grid-template-columns:1fr auto}.stall-list li span:first-child{grid-column:1/-1}}
+
+/* logo */
+.brand img{display:block;height:54px;width:auto}
+.top .lg-m{display:none}
+.top.solid .lg-w{display:none}
+.top.solid .lg-m{display:block}
+.loader .brand img{height:clamp(96px,14vw,140px)}
+footer .brand img{height:84px;margin-left:-8px}
+@media (max-width:1180px){.brand img{height:46px}}
+
 /* venues */
 .venues{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.6vw,40px)}
 .venue:nth-child(2){margin-top:clamp(0px,6vw,90px)}
@@ -377,13 +481,29 @@ input::placeholder{color:rgba(250,247,242,.4)}
 form .btn{justify-self:start;margin-top:10px}
 .sent{margin:0;color:var(--emas-muda);font:italic 300 1.2rem/1.4 var(--display)}
 /* blok kemitraan: sengaja dibedakan dari area pelanggan */
-.partner{margin-top:clamp(80px,10vw,140px);border:1px solid rgba(229,207,169,.35);background:rgba(250,247,242,.04);padding:clamp(28px,4vw,56px);display:grid;grid-template-columns:.9fr 1.25fr auto;gap:clamp(24px,4vw,64px);align-items:center}
+.partner{position:relative;overflow:hidden;margin-top:clamp(80px,10vw,140px);padding:clamp(30px,4.4vw,64px);display:grid;grid-template-columns:.95fr 1.2fr auto;gap:clamp(24px,4vw,64px);align-items:center;
+  background:linear-gradient(var(--emas-muda),var(--emas-muda)) left top/100% 1px no-repeat,linear-gradient(var(--emas-muda),var(--emas-muda)) right top/1px 100% no-repeat,linear-gradient(var(--emas-muda),var(--emas-muda)) right bottom/100% 1px no-repeat,linear-gradient(var(--emas-muda),var(--emas-muda)) left bottom/1px 100% no-repeat,rgba(250,247,242,.04)}
+/* garis emas menggambar dirinya mengelilingi kotak saat masuk layar */
+.js .partner.rv{transition:opacity 1.2s var(--ease),transform 1.2s var(--ease),background-size 2s var(--ease) .35s}
+.js .partner:not(.in){background-size:0 1px,1px 0,0 1px,1px 0,auto}
+.partner>*{position:relative;z-index:1}
+.partner .ghost{position:absolute;z-index:0;right:-3%;bottom:-.3em;font:italic 300 clamp(6rem,15vw,13rem)/1 var(--display);white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(229,207,169,.16);animation:ghost 18s ease-in-out infinite alternate;pointer-events:none;user-select:none}
+@keyframes ghost{to{transform:translateX(-9%)}}
 .partner .caps{color:var(--emas-muda);display:block;margin-bottom:14px}
-.partner h3{font-size:clamp(2rem,3vw,2.7rem);font-weight:300}
-.partner p{margin:0;opacity:.84;max-width:46ch}
-.partner .act{display:grid;gap:18px;justify-items:start}
-.partner .tel{font:300 1.55rem/1 var(--display);text-decoration:none}
+.partner h3{font-size:clamp(2.2rem,3.4vw,3rem);font-weight:300}
+.partner p{margin:0;opacity:.86;max-width:46ch}
+.partner .tags{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tags li{border:1px solid rgba(229,207,169,.4);padding:10px 14px;color:var(--emas-muda);transition:background .4s,color .4s,opacity .8s var(--ease),transform .8s var(--ease)}
+.tags li:hover{background:var(--emas-muda);color:var(--marun-tua)}
+.js .partner .tags li{opacity:0;transform:translateY(12px)}
+.js .partner.in .tags li{opacity:1;transform:none;transition-delay:0s,0s,calc(var(--i) * 120ms + .7s),calc(var(--i) * 120ms + .7s)}
+.partner .act{display:grid;gap:20px;justify-items:start}
+.partner .tel{position:relative;font:300 clamp(1.5rem,2.2vw,1.9rem)/1.2 var(--display);text-decoration:none;padding-bottom:6px}
+.partner .tel::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--emas-muda);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
 .partner .tel:hover{color:var(--emas-muda)}
+.partner .tel:hover::after{transform:none}
+.btn-ghost svg{transition:transform .6s var(--ease)}
+.btn-ghost:hover svg{transform:translateX(7px)}
 @media (max-width:1000px){.partner{grid-template-columns:1fr}}
 @media (max-width:860px){.c-grid{grid-template-columns:1fr}}
 @media (max-width:700px){.two{grid-template-columns:1fr}}
@@ -433,7 +553,7 @@ footer{overflow:hidden}
 
 /* tombol WhatsApp melayang */
 .wa-float{position:fixed;right:22px;bottom:22px;z-index:25;height:54px;min-width:54px;border-radius:27px;background:var(--marun);color:var(--gading);display:flex;align-items:center;text-decoration:none;box-shadow:0 10px 30px rgba(30,13,13,.3);border:1px solid rgba(250,247,242,.35);opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .6s,transform .6s var(--ease)}
-.wa-float.show{opacity:1;transform:none;pointer-events:auto}
+.wa-float.vis{opacity:1;transform:none;pointer-events:auto}
 .wa-float svg{width:24px;height:24px;margin:0 14px;flex:none}
 .wa-float span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .7s var(--ease),padding .7s var(--ease)}
 .wa-float:hover span,.wa-float:focus-visible span{max-width:200px;padding-right:22px}
@@ -456,6 +576,9 @@ footer{overflow:hidden}
   .js h2 .hl>span{transform:none;transition:none}
   .js .step::before{transform:none;transition:none}
   .cur{display:none}
+  .menu::before,.partner .ghost,.mcard,.mgroup,.sgroup{animation:none}
+  .js .partner .tags li{opacity:1;transform:none}
+  .js .partner:not(.in){background-size:100% 1px,1px 100%,100% 1px,1px 100%,auto}
 }
 </style>
 <script type="application/ld+json">
@@ -473,7 +596,7 @@ footer{overflow:hidden}
 </defs></svg>
 
 <a class="skip caps" href="#top">Langsung ke isi</a>
-<div class="loader" aria-hidden="true"><div class="brand"><b>Sirih Gading</b><span>Catering Service</span></div></div>
+<div class="loader" aria-hidden="true"><div class="brand"><img src="images/logo-white.png" alt=""></div></div>
 <div class="progress" aria-hidden="true"></div>
 
 <header class="top">
@@ -484,10 +607,10 @@ footer{overflow:hidden}
       <li><a href="#menu">Our Menu</a></li>
       <li><a href="#venues">Our Venues</a></li>
     </ul>
-    <!-- Bila ada file logo: ganti isi tautan ini dengan <img src="images/logo.svg" alt="Sirih Gading Catering" height="48"> -->
-    <a class="brand" href="#top"><b>Sirih Gading</b><span>Catering Service</span></a>
+        <a class="brand" href="#top" aria-label="Sirih Gading Catering"><img class="lg-w" src="images/logo-white.png" alt="Sirih Gading Catering"><img class="lg-m" src="images/logo-maroon.png" alt=""></a>
     <div class="right">
       <ul class="nav nav-r caps">
+        <li><a href="#simulasi">Simulasi</a></li>
         <li><a href="#gallery">Gallery</a></li>
         <li><a href="#office">Office</a></li>
         <li><a href="#contact">Contact Us</a></li>
@@ -503,6 +626,7 @@ footer{overflow:hidden}
   <a style="--i:0" href="#profile">Profile</a>
   <a style="--i:1" href="#services">Our Services</a>
   <a style="--i:2" href="#menu">Our Menu</a>
+  <a style="--i:3" href="#simulasi">Simulasi</a>
   <a style="--i:3" href="#venues">Our Venues</a>
   <a style="--i:4" href="#gallery">Gallery</a>
   <a style="--i:5" href="#office">Office</a>
@@ -519,12 +643,13 @@ footer{overflow:hidden}
   </div>
   <div class="panel">
     <img class="on" src="images/w-corridor.jpg" alt="Lorong berhias rangkaian bunga menuju pelaminan">
-    <img src="images/venue-niwa.jpg" alt="">
+    <img src="images/niwa-arches.jpg" alt="">
     <img src="images/w-white.jpg" alt="">
   </div>
   <div class="panel">
     <img class="on" src="images/w-bride.jpg" alt="Pengantin wanita berkerudung renda di depan rangkaian bunga">
     <img src="images/w-sparkler.jpg" alt="">
+    <img src="images/venue-cibis.jpg" alt="">
   </div>
   <div class="hero-copy">
     <span class="rule"></span>
@@ -584,7 +709,7 @@ footer{overflow:hidden}
       <figure><div><img src="images/w-corridor.jpg" alt="Lorong bunga menuju pelaminan" loading="lazy"></div><figcaption>Lorong bunga menuju pelaminan <b>02</b></figcaption></figure>
       <figure><div><img src="images/w-sparkler.jpg" alt="Pengantin berjalan di antara kembang api" loading="lazy"></div><figcaption>Malam penuh kembang api <b>03</b></figcaption></figure>
       <figure><div><img src="images/w-blue.jpg" alt="Pengantin di depan dinding bunga biru" loading="lazy"></div><figcaption>Dinding bunga biru <b>04</b></figcaption></figure>
-      <figure><div><img src="images/venue-niwa.jpg" alt="Dekorasi akad di NIWA Privé" loading="lazy"></div><figcaption>Akad di NIWA Privé <b>05</b></figcaption></figure>
+      <figure><div><img src="images/venue-cibis.jpg" alt="Glass pavilion The Gallery CIBIS Park" loading="lazy"></div><figcaption>Glass pavilion CIBIS Park <b>05</b></figcaption></figure>
       <figure><div><img src="images/w-niwa-bride.jpg" alt="Potret pengantin wanita bergaun renda" loading="lazy"></div><figcaption>Potret sebelum resepsi <b>06</b></figcaption></figure>
       <figure><div><img src="images/w-white.jpg" alt="Pelaminan bunga putih" loading="lazy"></div><figcaption>Pelaminan serba putih <b>07</b></figcaption></figure>
     </div>
@@ -624,18 +749,55 @@ footer{overflow:hidden}
 
 <section class="band menu" id="menu">
   <div class="wrap">
-    <figure class="cv" data-par="0.06"><img src="images/menu.jpg" alt="Hidangan Nusantara dalam mangkuk tanah liat" loading="lazy"></figure>
-    <div class="rv">
-      <p class="it">Cita rasa</p>
-      <h2>Our Menu</h2>
-      <!-- GANTI daftar di bawah dengan menu yang sebenarnya -->
-      <div class="menu-grid">
-        <div><h3>Buffet</h3><ul><li>Nasi putih dan nasi goreng</li><li>Ayam bakar</li><li>Daging lada hitam</li><li>Ikan asam manis</li><li>Capcay</li></ul></div>
-        <div><h3>Food stall</h3><ul><li>Sate ayam</li><li>Bakso</li><li>Siomay</li><li>Zuppa soup</li><li>Kambing guling</li></ul></div>
-        <div><h3>Dessert</h3><ul><li>Puding</li><li>Buah potong</li><li>Es krim</li><li>Aneka kue</li></ul></div>
-        <div><h3>Minuman</h3><ul><li>Air mineral</li><li>Soft drink</li><li>Es buah</li><li>Teh dan kopi</li></ul></div>
+    <div class="menu-top rv">
+      <div><p class="it">Cita rasa</p><h2>Our Menu</h2></div>
+      <p>Susun hidangan dari paket buffet, puluhan food stall, dan coffee break. Semua harga per pax atau per porsi.</p>
+    </div>
+    <div class="tabs rv" id="menu-tabs" role="tablist" aria-label="Kategori menu" data-dyn></div>
+    <div id="menu-panel" data-dyn></div>
+    <div class="menu-cta">
+      <a class="btn btn-light" href="#simulasi">Hitung perkiraan biaya</a>
+      <a class="more" data-wa data-msg="Halo Sirih Gading Catering, saya ingin minta daftar menu dan harga paket." href="#contact">Tanya lewat WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section class="band sim" id="simulasi">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><p class="it">Simulasi pemesanan</p><h2>Hitung perkiraan biaya acara Anda</h2></div>
+      <p class="muted">Pilih paket catering atau susun sendiri menunya. Angka di sini adalah perkiraan awal, belum termasuk transport dan service charge.</p>
+    </div>
+    <div class="sim-grid">
+      <div class="rv">
+        <div class="seg caps" role="group" aria-label="Jenis pemesanan">
+          <button type="button" data-mode="paket" aria-pressed="true">Paket catering</button><button type="button" data-mode="custom" aria-pressed="false">Susun sendiri</button>
+        </div>
+        <div id="sim-paket">
+          <div class="fld"><span class="caps">Jumlah tamu</span><div class="chips" id="pk-chips" data-dyn></div>
+            <div class="guest"><input type="number" id="pk-n" inputmode="numeric" min="1" placeholder="Atau ketik jumlah tamu Anda" aria-label="Atau ketik jumlah tamu Anda"><span id="pk-msg" data-dyn></span></div></div>
+          <div class="pk" id="pk-detail" data-dyn></div>
+          <p class="hint">Sudah termasuk dekorasi buffet dan gubukan, meja catering, perlengkapan makan, peralatan saji, dan waiter selama 2 jam. Belum termasuk sewa venue. Isi paket adalah contoh menu sesuai jumlah pax.</p>
+        </div>
+        <div id="sim-custom" hidden>
+          <div class="fld"><span class="caps">Buffet</span><div class="row"><select id="s-buffet" aria-label="Buffet" data-dyn></select><span id="n-buffet" data-dyn></span></div></div>
+          <div class="fld"><span class="caps">Coffee break</span><div class="row"><select id="s-coffee" aria-label="Coffee break" data-dyn></select><span id="n-coffee" data-dyn></span></div></div>
+          <div class="fld"><span class="caps">Food stall</span>
+            <div class="row"><select id="s-stall" aria-label="Food stall" data-dyn></select><button type="button" class="btn" id="stall-add">Tambah</button></div>
+            <ul class="stall-list" id="stall-list" data-dyn></ul>
+          </div>
+          <p class="hint">Ketik jumlah sendiri di kotak angka, atau pakai tombol − dan + untuk menambah dan mengurangi per 50.</p>
+          <p class="hint">Harga food stall berlaku untuk minimal 150 porsi per item; 100–149 porsi dikenakan tambahan Rp 5.000 per porsi.</p>
+        </div>
       </div>
-      <a class="btn btn-light" data-wa data-msg="Halo Sirih Gading Catering, saya ingin minta daftar menu dan harga paket." href="#contact"><svg><use href="#wa"/></svg>Minta daftar menu dan harga</a>
+      <aside class="sum rv" aria-live="polite">
+        <p class="it">Perkiraan biaya</p>
+        <ul class="lines" id="sum-lines" data-dyn></ul>
+        <div class="tot"><span class="caps">Perkiraan total</span><b id="sum-total" data-dyn>Rp 0</b></div>
+        <ul class="warn" id="sum-warn" data-dyn></ul>
+        <p class="fine">Belum termasuk transport dan service charge, serta pajak bila ada. Harga dapat berubah sewaktu-waktu; angka final dikonfirmasi tim reservasi kami.</p>
+        <button type="button" class="btn btn-light" id="sum-send"><svg><use href="#wa"/></svg>Kirim simulasi lewat WhatsApp</button>
+      </aside>
     </div>
   </div>
 </section>
@@ -657,7 +819,7 @@ footer{overflow:hidden}
         </div>
       </article>
       <article class="venue">
-        <a class="shot cv" href="https://www.instagram.com/niwa.prive/" target="_blank" rel="noopener" tabindex="-1"><img src="images/venue-niwa.jpg" alt="Ruang akad NIWA Privé dengan dinding bunga dan lampu gantung" loading="lazy"></a>
+        <a class="shot cv" href="https://www.instagram.com/niwa.prive/" target="_blank" rel="noopener" tabindex="-1"><img src="images/venue-niwa.jpg" alt="Lorong berlengkung NIWA Privé" loading="lazy"></a>
         <div class="rv">
           <h3>NIWA Privé</h3>
           <div class="loc caps">Jakarta</div>
@@ -701,7 +863,7 @@ footer{overflow:hidden}
     </div>
     <div class="offices">
       <article class="o-card rv">
-        <div class="ph cv"><img src="images/venue-cibis.jpg" alt="The Gallery Cibis Park" loading="lazy"></div>
+        <div class="ph cv"><img src="images/cibis-wide.jpg" alt="The Gallery Cibis Park" loading="lazy"></div>
         <div class="o-body">
           <p class="it">Jakarta Selatan</p>
           <h3>The Gallery Cibis Park</h3>
@@ -761,12 +923,17 @@ footer{overflow:hidden}
       </form>
     </div>
 
-    <aside class="partner rv" id="partnership" aria-labelledby="p-title">
-      <div><span class="caps">Vendor, supplier, dan kerja sama</span><h3 id="p-title">Partnership</h3></div>
+    <aside class="partner rv" id="partnership" aria-labelledby="p-title" data-spot>
+      <span class="ghost" aria-hidden="true">Partnership</span>
+      <div>
+        <span class="caps">Vendor, supplier, dan kerja sama</span>
+        <h3 id="p-title">Partnership</h3>
+        <ul class="tags caps"><li style="--i:0">Vendor</li><li style="--i:1">Supplier</li><li style="--i:2">Media</li><li style="--i:3">Kolaborasi brand</li></ul>
+      </div>
       <p>Untuk penawaran vendor, supplier, media, dan bentuk kerja sama lainnya, hubungi tim kemitraan kami. Pemesanan acara dilayani lewat formulir di atas.</p>
       <div class="act">
         <a class="tel" data-wa="6281977003001" data-msg="partner" href="#">+62 819-7700-3001</a>
-        <a class="btn btn-ghost" data-wa="6281977003001" data-msg="partner" href="#">Hubungi tim kemitraan</a>
+        <a class="btn btn-ghost" data-wa="6281977003001" data-msg="partner" href="#">Hubungi tim kemitraan<svg><use href="#arr"/></svg></a>
       </div>
     </aside>
   </div>
@@ -777,8 +944,8 @@ footer{overflow:hidden}
 <footer>
   <div class="wrap">
     <div class="f-top">
-      <div><a class="brand" href="#top"><b>Sirih Gading</b><span>Catering Service</span></a><p>Semi-intimate wedding specialist untuk area Jabodetabek, sejak 2018.</p></div>
-      <div><h4 class="caps">Jelajahi</h4><ul><li><a href="#profile">Profile</a></li><li><a href="#services">Our Services</a></li><li><a href="#menu">Our Menu</a></li><li><a href="#venues">Our Venues</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#office">Office</a></li><li><a href="#contact">Contact Us</a></li></ul></div>
+      <div><a class="brand" href="#top" aria-label="Sirih Gading Catering"><img src="images/logo-white.png" alt="Sirih Gading Catering" loading="lazy"></a><p>Semi-intimate wedding specialist untuk area Jabodetabek, sejak 2018.</p></div>
+      <div><h4 class="caps">Jelajahi</h4><ul><li><a href="#profile">Profile</a></li><li><a href="#services">Our Services</a></li><li><a href="#menu">Our Menu</a></li><li><a href="#simulasi">Simulasi</a></li><li><a href="#venues">Our Venues</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#office">Office</a></li><li><a href="#contact">Contact Us</a></li></ul></div>
       <div><h4 class="caps">Ikuti kami</h4><ul>
         <li><a href="https://www.instagram.com/sirihgadingcatering/" target="_blank" rel="noopener">Instagram</a></li>
         <li><a href="https://www.tiktok.com/@sirihgadingcatering" target="_blank" rel="noopener">TikTok</a></li>
@@ -798,11 +965,13 @@ footer{overflow:hidden}
   <a href="#moments"><span>Momen</span></a>
   <a href="#services"><span>Services</span></a>
   <a href="#menu"><span>Menu</span></a>
+  <a href="#simulasi"><span>Simulasi</span></a>
   <a href="#venues"><span>Venues</span></a>
   <a href="#gallery"><span>Gallery</span></a>
   <a href="#office"><span>Office</span></a>
   <a href="#contact"><span>Contact</span></a>
 </nav>
+<div class="toast" id="toast" role="status" data-dyn></div>
 <div class="cur" aria-hidden="true"><i><span></span></i></div>
 
 <a class="wa-float caps" data-wa href="#contact" aria-label="Chat WhatsApp"><svg><use href="#wa"/></svg><span>Chat dengan kami</span></a>
@@ -837,7 +1006,9 @@ const CONFIG = {
     {src:"images/menu.jpg",         cat:"corporate", alt:"Hidangan Nusantara untuk acara perusahaan"},
     {src:"images/w-akad.jpg",       cat:"wedding",   alt:"Akad nikah dengan dekorasi bunga biru"},
     {src:"images/w-garden.jpg",     cat:"wedding",   alt:"Dekorasi penyambutan tamu"},
-    {src:"images/venue-niwa.jpg",   cat:"others",    alt:"Dekorasi akad di NIWA Privé"},
+    {src:"images/cibis-hall.jpg",   cat:"others",    alt:"Glass pavilion The Gallery CIBIS Park"},
+    {src:"images/niwa-arches.jpg",  cat:"others",    alt:"Lorong berlengkung NIWA Privé"},
+    {src:"images/niwa-facade.jpg",  cat:"others",    alt:"Fasad NIWA Privé"},
     {src:"images/w-marun.jpg",      cat:"wedding",   alt:"Pelaminan bernuansa marun"}
   ]
 };
@@ -847,6 +1018,32 @@ const CONFIG = {
    Kiri: teks Indonesia persis seperti di halaman. Kanan: versi Inggrisnya.
    Teks yang tidak ada di daftar ini tampil sama di kedua bahasa. */
 const EN = {
+  "Kolaborasi brand": "Brand collaborations",
+  "Atau ketik jumlah tamu Anda": "Or type your guest count",
+  "Ketik jumlah sendiri di kotak angka, atau pakai tombol − dan + untuk menambah dan mengurangi per 50.": "Type any quantity in the number box, or use the − and + buttons to go up or down by 50.",
+  "Simulasi": "Estimate",
+  "Susun hidangan dari paket buffet, puluhan food stall, dan coffee break. Semua harga per pax atau per porsi.": "Build your spread from buffet packages, dozens of food stalls, and coffee breaks. All prices are per pax or per portion.",
+  "Hitung perkiraan biaya": "Estimate your cost",
+  "Tanya lewat WhatsApp": "Ask on WhatsApp",
+  "Simulasi pemesanan": "Booking estimate",
+  "Hitung perkiraan biaya acara Anda": "Estimate the cost of your event",
+  "Pilih paket catering atau susun sendiri menunya. Angka di sini adalah perkiraan awal, belum termasuk transport dan service charge.": "Choose a catering package or build your own menu. The figures here are an initial estimate and exclude transport and service charge.",
+  "Paket catering": "Catering package",
+  "Susun sendiri": "Build your own",
+  "Jumlah tamu": "Number of guests",
+  "Sudah termasuk dekorasi buffet dan gubukan, meja catering, perlengkapan makan, peralatan saji, dan waiter selama 2 jam. Belum termasuk sewa venue. Isi paket adalah contoh menu sesuai jumlah pax.": "Includes buffet and stall décor, catering tables, tableware, serving equipment, and waiters for 2 hours. Venue rental is not included. Package contents are a sample menu for the given pax.",
+  "Tambah": "Add",
+  "Harga food stall berlaku untuk minimal 150 porsi per item; 100–149 porsi dikenakan tambahan Rp 5.000 per porsi.": "Food stall prices apply to a minimum of 150 portions per item; orders of 100–149 portions incur an extra Rp 5,000 per portion.",
+  "Perkiraan biaya": "Estimated cost",
+  "Perkiraan total": "Estimated total",
+  "Belum termasuk transport dan service charge, serta pajak bila ada. Harga dapat berubah sewaktu-waktu; angka final dikonfirmasi tim reservasi kami.": "Excludes transport and service charge, and tax where applicable. Prices may change at any time; the final figure is confirmed by our reservations team.",
+  "Kirim simulasi lewat WhatsApp": "Send estimate via WhatsApp",
+  "Lorong berlengkung NIWA Privé": "Arched gallery at NIWA Privé",
+  "Glass pavilion The Gallery CIBIS Park": "The glass pavilion at The Gallery CIBIS Park",
+  "Glass pavilion CIBIS Park": "The CIBIS Park glass pavilion",
+  "Fasad NIWA Privé": "NIWA Privé façade",
+  "Kategori menu": "Menu categories",
+  "Jenis pemesanan": "Order type",
   "Langsung ke isi": "Skip to content",
   "Lihat layanan": "Explore our services",
   "Gulir": "Scroll",
@@ -1025,6 +1222,264 @@ if (!calm) $$(".panel").forEach((p, i) => {
   }, 6500), 3000 + i * 2100);
 });
 
+
+/* ====== DATA MENU & HARGA (sumber: Pricelist Sirih Gading Catering) ======
+   Ubah harga di sini; bagian Our Menu dan Simulasi memakai data yang sama. */
+const BUFFET = {
+  A: {p: 105000, extra: []},
+  B: {p: 115000, extra: [["1 masakan ikan/udang pilihan", "1 fish/prawn dish of your choice"]]},
+  C: {p: 130000, extra: [["1 masakan ikan/udang pilihan", "1 fish/prawn dish of your choice"]], split: true}
+};
+const COFFEE = {
+  A: {p: 45000, snack: [["1 snack manis, 1 snack gurih, 1 keripik", "1 sweet snack, 1 savoury snack, 1 chips"]]},
+  B: {p: 55000, snack: [["1 snack manis, 2 snack gurih, 1 keripik", "1 sweet snack, 2 savoury snacks, 1 chips"], ["atau 2 snack manis, 1 snack gurih, 1 keripik", "or 2 sweet snacks, 1 savoury snack, 1 chips"]]},
+  C: {p: 65000, snack: [["2 snack manis, 2 snack gurih, 1 keripik", "2 sweet snacks, 2 savoury snacks, 1 chips"]]}
+};
+const PILIHAN = [
+  [["Soup", "Soup"], ["Sup Ayam Jagung", "Sup Ayam Sosis", "Sup Ayam Makaroni", "Sup Baso Sapi", "Sup Kimlo", "Sup Krim Ayam Jamur**", "Sup Krim Ayam**", "Sup Sosis Daging Sapi"]],
+  [["Nasi goreng", "Fried rice"], ["Nasi Goreng Ayam", "Nasi Goreng Ikan Asin", "Nasi Goreng Seafood**", "Nasi Goreng Sirih Gading", "Nasi Goreng Daun Jeruk"]],
+  [["Ayam", "Chicken"], ["Ayam Bumbu Bali", "Ayam Bumbu Kecap", "Ayam Bumbu Rujak", "Ayam Bumbu Rendang", "Ayam Cabe Hijau", "Ayam Goreng Lengkuas", "Ayam Rica-rica", "Ayam Teriyaki"]],
+  [["Daging sapi", "Beef"], ["Bistik Daging", "Daging Cah Paprika", "Daging Lada Hitam", "Daging Teriyaki", "Sambal Goreng Bola Daging", "Rendang", "Daging Bumbu Sate Bombay", "Daging Semur Santan"]],
+  [["Ikan / udang*", "Fish / prawn*"], ["Dori Fillet Asam Manis", "Dori Fillet Cabe Garam", "Dori Fillet Saus Padang", "Sambal Goreng Udang", "Udang Asam Manis", "Udang Saus Padang", "Udang Balado"]],
+  [["Sayur, mi, pendamping", "Vegetables, noodles, sides"], ["Bihun Goreng Ayam", "Bihun Goreng Jamur", "Cah Baby Buncis*", "Cah Baby Buncis Daging Giling**", "Cah Buncis Jagung Muda", "Cap Cay", "Mie Goreng", "Sambal Goreng Kentang Ati"]],
+  [["Salad", "Salad"], ["Asinan Buah", "Asinan Sayur", "Salad Buah", "Gado-gado", "Karedok"]],
+  [["Kerupuk", "Crackers"], ["Kerupuk Bawang", "Kerupuk Udang"]],
+  [["Minuman", "Beverages"], ["Jus Jambu", "Jus Sirsak", "Lemon Tea", "Soda: Strawberry / Cola", "Lemongrass Tea", "Orange Calamansi", "Ginger Lemongrass**"]],
+  [["Puding", "Pudding"], ["Puding Coklat", "Puding Cappucino", "Puding Mangga", "Puding Matcha", "Puding Strawberry", "Puding Pandan", "Puding Vanila", "Puding Tiramisu", "Puding Taro", "Puding Leci (tanpa fla)"]],
+  [["Mini snacks", "Mini snacks"], ["Fruit Tartlet", "Brownies Panggang Almond", "Brownies Panggang Keju", "Kue Lapis Pandan", "Kue Lapis Surabaya", "Tiramisu Cake", "Cappucino Cake", "Choco Ball", "Cream Puff (Sus Krim)", "Risoles Daging Sayur", "Risoles Ragout Ayam", "Risoles Smoked Beef", "Sweet Strawberry Cake", "Tart Cheese"]]
+];
+/* Food stall: [nama, harga per porsi, aturan khusus]
+   min = minimum porsi; ekor = dijual per ekor; satu = harga bila hanya 1 ekor; rendah = harga untuk 100-149 porsi */
+const STALLS = [
+  [["Food stall", "Food stalls"], [
+    ["Bakmi Goreng Djawa", 52500], ["Bakso Malang Original", 31000], ["Bakso Malang Special", 42000], ["Bakso Urat", 34000], ["Batagor", 31000],
+    ["Chicken Cordon Bleu", 36000], ["Dimsum Mentai", 45000], ["Dimsum Original", 29000], ["Dimsum Special", 33000], ["Empal Gentong", 42000],
+    ["Gudeg Jogja", 49000], ["Gulai Daging Sapi", 39000], ["Lontong Cap Gomeh", 45000], ["Lontong Medan Telur", 43000], ["Lontong Medan Telur Rendang", 46000],
+    ["Lontong Opor Ayam", 39000], ["Lumpia Ayam", 29000], ["Mie Aceh", 52500], ["Nasi Biryani/Mandhi/Kebuli + Kambing Bakar Madu/Pedas/Kari Kambing", 62500],
+    ["Nasi Bogana", 51000], ["Nasi Liwet", 51000], ["Palubasa", 49000], ["Pecel Pincuk", 49000], ["Pempek", 34000],
+    ["Roast Chicken + Hainan Rice", 49000], ["Roast Chicken + Hkg Noodle", 49000], ["Roast Duck + Hainan Rice", 49000], ["Roast Duck + Hkg Noodle", 49000],
+    ["Roti Jala Kari Ayam", 43000], ["Roti Jala Kari Kambing", 49000], ["Salmon Mentai", 55000], ["Sate Ayam", 31000], ["Sate Kambing", 33500],
+    ["Sate Maranggi Ayam", 41000], ["Sate Maranggi Sapi", 42500], ["Sate Maranggi Kambing", 43500], ["Sate Padang", 37500], ["Sate Taichan", 36000],
+    ["Siomay", 29000], ["Sop Kambing", 34000], ["Soto Betawi – Daging Sapi", 34000], ["Soto Boyolali – Ayam", 31000], ["Soto Boyolali – Daging Sapi", 32000],
+    ["Soto Kudus – Ayam", 34000], ["Soto Lamongan – Ayam", 30000], ["Soto Madura – Daging Sapi", 49000], ["Tengkleng Kambing", 42000], ["TomYum", 44000],
+    ["Tongseng Kambing", 38500], ["Zuppa Soup", 38500]]],
+  [["Ice, hot, and snack stall", "Ice, hot, and snack stalls"], [
+    ["Aneka Bubur (3 jenis)", 31000], ["Affogato", 44000], ["Choco Fountain", 31000], ["Choco Lava Cake & Ice Cream", 33500], ["Crepes", 24000],
+    ["Dessert Corner A (softdrink, air mineral, pudding, buah potong)", 35000], ["Dessert Corner B (Dessert Corner A + mini snack)", 40000],
+    ["Es Cendol Original/Nangka", 22000], ["Es Cendol Susu", 23500], ["Es Cendol Durian", 26000], ["Es Doger", 27000, {min: 250}], ["Es Pisang Ijo", 29000],
+    ["Es Podeng Alpukat", 29000, {min: 250}], ["Gelato (Seasalt & Salted Caramel)", 46000, {min: 200}], ["Gelato (Durian, Vanilla, Blueberry Yogurt, dll.)", 49000, {min: 200}],
+    ["Ice Cream Original Flavor", 23500], ["Ice Cream Mixed Flavor", 24500], ["Ice Cream Topping (add on)", 7000], ["Matcha Ice Cream", 34000],
+    ["Martabak Telur", 29000], ["Martabak Kubang", 34000], ["Roti Canai Kari Kambing", 49000]]],
+  [["Pasta stall", "Pasta stalls"], [["Lasagna Medium", 32000], ["Lasagna Regular", 35000], ["Macaroni Schotel", 34000], ["Spaghetti Brulee", 44000]]],
+  [["Grilled / smoked", "Grilled / smoked"], [
+    ["Kambing Guling", 3540000, {ekor: true, satu: 3850000}], ["Kambing Oven", 3840000, {ekor: true, satu: 4700000}],
+    ["Kebab Beef", 31000], ["Kebab Beef Black Tortilla", 32000], ["Kebab Lamb", 34500], ["Smoked Beef Brisket", 84000], ["Smoked Beef Tongue", 79000], ["Smoked Lamb", 79000]]],
+  [["Millennial stall", "Millennial stalls"], [
+    ["D’Crepes™", 32000, {min: 200}], ["Hong Tang™", 34000, {min: 300}], ["Kopi Kenangan™", 32000], ["Sour Sally™ (White Skim)", 59000, {min: 300}],
+    ["Sour Sally™ (Black Sakura)", 64000, {min: 300}], ["Sushi Tei™", 49000, {min: 300}], ["Kopi Tuku™", 32000], ["Kopi Tuku Corner", 24000, {rendah: 26000}],
+    ["Mujigae™ – Topokki with Korean Chicken", 49000, {min: 100}], ["Mujigae™ – Dry Ramyun", 36000, {min: 200}]]]
+];
+const FS4 = ["Lasagna Medium", "Bakwan Malang", "Es Cendol", "Crepes"];
+const PAKET = {
+  100:  {p: 21500000,  b: "A", reg: 100, vip: 0,  porsi: 100, stall: FS4.slice(1), bonus: []},
+  200:  {p: 31500000,  b: "A", reg: 150, vip: 0,  porsi: 100, stall: FS4, bonus: []},
+  300:  {p: 44000000,  b: "A", reg: 250, vip: 0,  porsi: 125, stall: FS4, bonus: ["kopi", "meja"]},
+  400:  {p: 50000000,  b: "A", reg: 250, vip: 50, porsi: 150, stall: FS4, bonus: ["kopi", "meja"]},
+  500:  {p: 67500000,  b: "A", reg: 350, vip: 50, porsi: 150, stall: FS4, bonus: ["akad50", "meja"]},
+  600:  {p: 81500000,  b: "A", reg: 450, vip: 50, porsi: 200, stall: FS4.concat("Zuppa Soup"), bonus: ["akad50", "meja"]},
+  800:  {p: 115500000, b: "B", reg: 600, vip: 50, porsi: 200, stall: FS4.concat("Zuppa Soup", "Es Podeng Alpukat"), bonus: ["akad100", "meja"]},
+  1000: {p: 144000000, b: "B", reg: 700, vip: 50, porsi: 200, stall: FS4.concat("Zuppa Soup", "Es Podeng Alpukat", "Dimsum", "Empal Gentong"), bonus: ["akad100", "meja"]},
+  1200: {p: 169000000, b: "B", reg: 800, vip: 50, porsi: 250, stall: FS4.concat("Zuppa Soup", "Es Podeng Alpukat", "Dimsum", "Empal Gentong"), bonus: ["akad100", "meja"]}
+};
+const BONUS = {
+  kopi: ["Coffee break 50 pax", "Coffee break for 50"], meja: ["4 round table", "4 round tables"],
+  akad50: ["Makanan akad 50 pax (soto ayam/daging)", "Akad meal for 50 (chicken or beef soto)"],
+  akad100: ["Makanan akad 100 pax (soto ayam/daging)", "Akad meal for 100 (chicken or beef soto)"]
+};
+const MIN_NONPAKET = 6000000;
+/* ====== AKHIR DATA MENU & HARGA ====== */
+
+const L = (id, en) => lang === "en" ? en : id;
+const rp = n => "Rp " + Math.round(n).toLocaleString("id-ID");
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const buffetItems = k => {
+  const b = BUFFET[k];
+  const main = [["Nasi putih", "Steamed rice"], ["1 nasi goreng pilihan", "1 fried rice of your choice"], ["1 masakan ayam pilihan", "1 chicken dish of your choice"], ["1 masakan daging pilihan", "1 beef dish of your choice"]]
+    .concat(b.extra, b.split ? [["1 sayur pilihan", "1 vegetable dish of your choice"], ["1 salad pilihan", "1 salad of your choice"]] : [["1 salad/sayur pilihan", "1 salad or vegetable dish of your choice"]], [["Kerupuk", "Crackers"]]);
+  return [
+    [["Appetizer", "Appetizer"], [["1 sup pilihan (stall terpisah)", "1 soup of your choice (separate stall)"]]],
+    [["Main course", "Main course"], main],
+    [["Dessert table & beverages", "Dessert table & beverages"], [["Aneka buah potong", "Assorted cut fruit"], ["2 puding pilihan", "2 puddings of your choice"], ["1 pilihan soda", "1 soda of your choice"], ["1 pilihan juice / lemon tea", "1 juice or lemon tea"], ["Lemon infused water", "Lemon-infused water"], ["Mineral water (free flow)", "Mineral water (free flow)"], ["Mini snacks*", "Mini snacks*"]]]
+  ];
+};
+
+/* ---------- Our Menu: tab ---------- */
+const menuTabs = $("#menu-tabs"), menuPanel = $("#menu-panel");
+let menuTab = "buffet";
+const renderMenu = () => {
+  const tabs = [["buffet", L("Paket buffet", "Buffet packages")], ["pilihan", L("Pilihan menu", "Menu choices")], ["stall", "Food stall"], ["coffee", "Coffee break"]];
+  if (!menuTabs.children.length) menuTabs.innerHTML = tabs.map(([k]) => '<button type="button" class="caps" role="tab" data-tab="' + k + '"></button>').join("") + '<i class="ink"></i>';
+  tabs.forEach(([k, n]) => { const b = $('[data-tab="' + k + '"]', menuTabs); b.textContent = n; b.setAttribute("aria-selected", k === menuTab); });
+  let h = "";
+  if (menuTab === "buffet") {
+    h = '<div class="cards3">' + Object.keys(BUFFET).map(k =>
+      '<article class="mcard"><h3>Fullset Buffet ' + k + '</h3><p class="pr" data-n="' + BUFFET[k].p + '">' + rp(BUFFET[k].p) + "<small>/ pax</small></p>" +
+      buffetItems(k).map(([g, it]) => "<h4>" + L(...g) + "</h4><ul>" + it.map(i => "<li>" + L(...i) + "</li>").join("") + "</ul>").join("") + "</article>").join("") + "</div>" +
+      '<ul class="mnote"><li>' + L("Minimum order 200 pax. Pesanan di bawah 200 pax dikenakan charge tambahan.", "Minimum order of 200 pax. Orders below 200 pax incur an additional charge.") + "</li><li>" +
+      L("*Mini snacks tersedia untuk pesanan minimum 200 pax.", "*Mini snacks are available for orders of at least 200 pax.") + "</li><li>" +
+      L("Harga belum termasuk service charge 5,5%–7%.", "Prices exclude a 5.5%–7% service charge.") + "</li></ul>";
+  } else if (menuTab === "pilihan") {
+    h = '<div class="mcols">' + PILIHAN.map(([g, it]) => '<div class="mgroup"><h3>' + L(...g) + "</h3><ul>" + it.map(i => "<li>" + esc(i) + "</li>").join("") + "</ul></div>").join("") + "</div>" +
+      '<ul class="mnote"><li>' + L("* Pilihan untuk Buffet B dan C.", "* Available with Buffet B and C.") + "</li><li>" + L("** Pilihan untuk Buffet C.", "** Available with Buffet C.") + "</li><li>" +
+      L("Puding disajikan dengan fla coklat atau vanila.", "Puddings are served with chocolate or vanilla custard sauce.") + "</li></ul>";
+  } else if (menuTab === "stall") {
+    let si = 0;
+    h = '<div class="msearch"><input type="search" id="stall-q" value="' + esc(stallQ) + '" placeholder="' + L("Cari food stall, mis. sate", "Search food stalls, e.g. sate") + '" aria-label="' + L("Cari food stall", "Search food stalls") + '"><span class="caps" id="stall-n"></span></div>' +
+      STALLS.map(([g, it]) => '<div class="sgroup"><h3>' + L(...g) + '</h3><ul class="plist">' + it.map(([n, p, o]) => { const v = si++; return '<li data-n="' + esc(n.toLowerCase()) + '"><span>' + esc(n) + (o && o.ekor ? L(" (per ekor)", " (per whole goat)") : "") + "</span><span>" + rp(p) + '</span><button type="button" class="add" data-add="' + v + '" aria-label="' + L("Tambah ke simulasi", "Add to estimate") + '">+</button></li>'; }).join("") + "</ul></div>").join("") +
+      '<ul class="mnote"><li>' + L("Harga per porsi, berlaku untuk minimal 150 porsi per item. Pesanan 100–149 porsi dikenakan tambahan Rp 5.000 per porsi.", "Prices are per portion for a minimum of 150 portions per item. Orders of 100–149 portions incur an extra Rp 5,000 per portion.") + "</li><li>" +
+      L("Kambing guling dan kambing oven: harga untuk minimal 2 ekor. Pesanan 1 ekor: Rp 3.850.000 (guling) atau Rp 4.700.000 (oven).", "Kambing guling and kambing oven: prices apply to a minimum of 2 goats. For a single goat: Rp 3,850,000 (guling) or Rp 4,700,000 (oven).") + "</li><li>" +
+      L("Minimum khusus: Gelato dan D’Crepes™ 200 porsi; Es Podeng Alpukat dan Es Doger 250 porsi; Hong Tang™, Sour Sally™, dan Sushi Tei™ 300 porsi; Mujigae™ Dry Ramyun 200 porsi, Topokki 100 porsi.", "Special minimums: Gelato and D’Crepes™ 200 portions; Es Podeng Alpukat and Es Doger 250 portions; Hong Tang™, Sour Sally™, and Sushi Tei™ 300 portions; Mujigae™ Dry Ramyun 200 portions, Topokki 100 portions.") + "</li></ul>";
+  } else {
+    h = '<div class="cards3">' + Object.keys(COFFEE).map(k =>
+      '<article class="mcard"><h3>Coffee Break ' + k + '</h3><p class="pr" data-n="' + COFFEE[k].p + '">' + rp(COFFEE[k].p) + "<small>/ pax</small></p><h4>" + L("Minuman", "Drinks") + "</h4><ul><li>" +
+      L("Kopi hitam (panas)", "Black coffee (hot)") + "</li><li>" + L("Teh (panas)", "Tea (hot)") + "</li><li>" + L("Gula dan creamer", "Sugar and creamer") + "</li></ul><h4>Snack</h4><ul>" +
+      COFFEE[k].snack.map(s => "<li>" + L(...s) + "</li>").join("") + "</ul></article>").join("") + "</div>" +
+      '<ul class="mnote"><li>' + L("Minimum order 50 pax. Harga belum termasuk service charge 5,5%–7%.", "Minimum order of 50 pax. Prices exclude a 5.5%–7% service charge.") + "</li><li>" +
+      L("Daftar pilihan snack manis, gurih, dan keripik kami kirim lewat WhatsApp.", "We will send the full list of sweet, savoury, and chip options over WhatsApp.") + "</li></ul>";
+  }
+  menuPanel.innerHTML = '<div class="panel-m">' + h + "</div>";
+  moveInk();
+  $$(".mcard,.mgroup,.sgroup", menuPanel).forEach((e, i) => e.style.setProperty("--i", Math.min(i, 8)));
+  /* harga menghitung naik saat kartu muncul */
+  if (!calm) $$(".pr[data-n]", menuPanel).forEach(pr => { const n = +pr.dataset.n, t0 = performance.now(), s = pr.firstChild; (function tk(now) { const q = Math.min(1, (now - t0) / 900); s.nodeValue = rp(n * (1 - Math.pow(1 - q, 3))); if (q < 1) requestAnimationFrame(tk); })(t0); });
+  filterStall();
+};
+let stallQ = "";
+const moveInk = () => { const s = $('[aria-selected="true"]', menuTabs), ink = $(".ink", menuTabs); if (s && ink) { ink.style.width = s.offsetWidth + "px"; ink.style.top = (s.offsetTop + s.offsetHeight - 1) + "px"; ink.style.transform = "translateX(" + s.offsetLeft + "px)"; } };
+const filterStall = () => {
+  if (!$("#stall-q")) return; const q = stallQ.trim().toLowerCase(); let n = 0;
+  $$(".sgroup", menuPanel).forEach(g => { let c = 0; $$("li", g).forEach(li => { li.hidden = !!q && !li.dataset.n.includes(q); if (!li.hidden) c++; }); g.hidden = !c; n += c; });
+  $("#stall-n").textContent = n + L(" item", n === 1 ? " item" : " items");
+};
+let toastT = 0;
+const toast = html => { const b = $("#toast"); b.innerHTML = html; b.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => b.classList.remove("on"), 4200); };
+menuTabs.addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) { menuTab = b.dataset.tab; renderMenu(); } });
+menuPanel.addEventListener("input", e => { if (e.target.id === "stall-q") { stallQ = e.target.value; filterStall(); } });
+menuPanel.addEventListener("click", e => {
+  const b = e.target.closest("[data-add]"); if (!b) return;
+  const i = +b.dataset.add, ex = sim.stalls.find(s => s.i === i);
+  if (!ex) sim.stalls.push({i, q: defQty(FLAT[i])});
+  sim.mode = "custom"; renderSim();
+  toast(esc(FLAT[i].n) + L(" masuk ke simulasi.", " added to your estimate.") + ' <a href="#simulasi">' + L("Lihat simulasi", "View estimate") + "</a>");
+});
+addEventListener("resize", moveInk);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveInk);
+/* sorotan cahaya mengikuti kursor pada kartu menu dan kotak partnership */
+addEventListener("mousemove", e => { const c = e.target.closest && e.target.closest(".mcard,[data-spot]"); if (c) { const r = c.getBoundingClientRect(); c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px"); } }, {passive: true});
+renderMenu();
+
+/* ---------- Simulasi pemesanan ---------- */
+const FLAT = []; STALLS.forEach(([g, it]) => it.forEach(([n, p, o]) => FLAT.push({g, n, p, o: o || {}})));
+const sim = {mode: "paket", pk: 300, buffet: "", bpax: 200, coffee: "", cpax: 50, stalls: []};
+const minQty = it => it.o.ekor ? 1 : (it.o.min || 100);
+const defQty = it => it.o.ekor ? 2 : Math.max(150, it.o.min || 0);
+const unitPrice = (it, q) => it.o.ekor ? (q >= 2 ? it.p : it.o.satu) : (!it.o.min && q < 150 ? (it.o.rendah || it.p + 5000) : it.p);
+const calc = () => {
+  const lines = [], warn = []; let total = 0;
+  const add = (label, detail, amount) => { lines.push({label, detail, amount}); total += amount; };
+  if (sim.mode === "paket") {
+    const k = PAKET[sim.pk];
+    add(L("Paket catering " + sim.pk + " pax", "Catering package, " + sim.pk + " pax"), "Fullset Buffet " + k.b + L(" dan food stall", " and food stalls"), k.p);
+  } else {
+    if (sim.buffet) {
+      add("Fullset Buffet " + sim.buffet, sim.bpax + " pax × " + rp(BUFFET[sim.buffet].p), sim.bpax * BUFFET[sim.buffet].p);
+      if (sim.bpax < 200) warn.push(L("Buffet di bawah 200 pax dikenakan charge tambahan; nominalnya dikonfirmasi tim kami.", "Buffet orders below 200 pax incur an additional charge, to be confirmed by our team."));
+    }
+    if (sim.coffee) add("Coffee Break " + sim.coffee, sim.cpax + " pax × " + rp(COFFEE[sim.coffee].p), sim.cpax * COFFEE[sim.coffee].p);
+    sim.stalls.forEach(s => {
+      const it = FLAT[s.i], u = unitPrice(it, s.q), unit = it.o.ekor ? L(" ekor", s.q > 1 ? " goats" : " goat") : L(" porsi", " portions");
+      add(it.n, s.q + unit + " × " + rp(u) + (u !== it.p ? L(" (harga di bawah minimum)", " (below-minimum price)") : ""), s.q * u);
+    });
+    if (total > 0 && total < MIN_NONPAKET) warn.push(L("Minimum pemesanan non-paket adalah " + rp(MIN_NONPAKET) + ".", "The minimum non-package order is " + rp(MIN_NONPAKET) + "."));
+  }
+  return {lines, warn, total};
+};
+const stepper = (v, min, step, key) => '<span class="step-n" data-key="' + key + '" data-min="' + min + '" data-step="' + step + '"><button type="button" data-d="-1" aria-label="' + L("Kurangi", "Decrease") +
+  '">−</button><input type="number" inputmode="numeric" value="' + v + '" min="' + min + '" aria-label="' + L("Jumlah", "Quantity") + '"><button type="button" data-d="1" aria-label="' + L("Tambah", "Increase") + '">+</button></span>';
+let shown = 0, anim = 0;
+const renderTotal = () => {
+  const r = calc(), box = $("#sum-total"), from = shown, to = r.total, t0 = performance.now();
+  $("#sum-lines").innerHTML = r.lines.length ? r.lines.map(l => "<li><span>" + esc(l.label) + "<small>" + esc(l.detail) + "</small></span><b>" + rp(l.amount) + "</b></li>").join("")
+    : '<li class="empty">' + L("Belum ada pilihan. Mulai dengan memilih buffet, coffee break, atau food stall.", "Nothing selected yet. Start by choosing a buffet, coffee break, or food stall.") + "</li>";
+  $("#sum-warn").innerHTML = r.warn.map(w => "<li>" + w + "</li>").join("");
+  cancelAnimationFrame(anim);
+  if (calm) { shown = to; box.textContent = rp(to); return; }
+  (function tick(now) { const p = Math.min(1, (now - t0) / 500), e = 1 - Math.pow(1 - p, 3); shown = from + (to - from) * e; box.textContent = rp(shown); if (p < 1) anim = requestAnimationFrame(tick); })(t0);
+};
+const renderSim = () => {
+  $$(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === sim.mode));
+  $("#sim-paket").hidden = sim.mode !== "paket"; $("#sim-custom").hidden = sim.mode !== "custom";
+  $("#pk-chips").innerHTML = Object.keys(PAKET).map(k => '<button type="button" data-pk="' + k + '" aria-pressed="' + (+k === sim.pk) + '">' + k + "</button>").join("");
+  const k = PAKET[sim.pk];
+  $("#pk-detail").innerHTML =
+    "<div><h4>Fullset Buffet " + k.b + "</h4><ul><li>" + k.reg + L(" pax reguler", " regular pax") + "</li>" + (k.vip ? "<li>" + k.vip + " pax VIP</li>" : "") + "<li>" + rp(k.p) + "</li></ul></div>" +
+    "<div><h4>Food stall</h4><ul>" + k.stall.map(s => "<li>" + k.porsi + L(" porsi ", " portions of ") + s + "</li>").join("") + "</ul></div>" +
+    "<div><h4>Bonus</h4><ul>" + (k.bonus.length ? k.bonus.map(b => "<li>" + L(...BONUS[b]) + "</li>").join("") : "<li>–</li>") + "</ul></div>";
+  $("#s-buffet").innerHTML = '<option value="">' + L("Tanpa buffet", "No buffet") + "</option>" + Object.keys(BUFFET).map(b => '<option value="' + b + '"' + (sim.buffet === b ? " selected" : "") + ">Fullset Buffet " + b + " · " + rp(BUFFET[b].p) + "/pax</option>").join("");
+  $("#s-coffee").innerHTML = '<option value="">' + L("Tanpa coffee break", "No coffee break") + "</option>" + Object.keys(COFFEE).map(c => '<option value="' + c + '"' + (sim.coffee === c ? " selected" : "") + ">Coffee Break " + c + " · " + rp(COFFEE[c].p) + "/pax</option>").join("");
+  $("#n-buffet").innerHTML = stepper(sim.bpax, 50, 50, "bpax"); $("#n-coffee").innerHTML = stepper(sim.cpax, 50, 50, "cpax");
+  let i = 0; const cur = $("#s-stall").value;
+  $("#s-stall").innerHTML = '<option value="">' + L("Pilih food stall…", "Choose a food stall…") + "</option>" + STALLS.map(([g, it]) => '<optgroup label="' + L(...g) + '">' + it.map(([n, p, o]) => { const v = i++; return '<option value="' + v + '"' + (String(v) === cur ? " selected" : "") + ">" + esc(n) + " · " + rp(p) + "</option>"; }).join("") + "</optgroup>").join("");
+  $("#stall-list").innerHTML = sim.stalls.map((s, idx) => { const it = FLAT[s.i]; return "<li><span>" + esc(it.n) + "</span>" + stepper(s.q, minQty(it), it.o.ekor ? 1 : 50, "st" + idx) + '<button type="button" class="x" data-rm="' + idx + '" aria-label="' + L("Hapus", "Remove") + '">×</button></li>'; }).join("");
+  renderTotal();
+};
+const simBox = $("#simulasi");
+const setQty = (key, v) => { if (key === "bpax") sim.bpax = v; else if (key === "cpax") sim.cpax = v; else if (key.startsWith("st")) sim.stalls[+key.slice(2)].q = v; };
+simBox.addEventListener("click", e => {
+  const m = e.target.closest("[data-mode]"), p = e.target.closest("[data-pk]"), d = e.target.closest("[data-d]"), rm = e.target.closest("[data-rm]");
+  if (m) { sim.mode = m.dataset.mode; renderSim(); }
+  else if (p) { sim.pk = +p.dataset.pk; $("#pk-n").value = ""; $("#pk-msg").textContent = ""; renderSim(); }
+  else if (rm) { sim.stalls.splice(+rm.dataset.rm, 1); renderSim(); }
+  else if (d) {
+    const box = d.closest(".step-n"), inp = $("input", box), min = +box.dataset.min, step = +box.dataset.step;
+    const now = +inp.value || 0, dir = +d.dataset.d;
+    const v = Math.max(min, dir > 0 ? Math.floor(now / step) * step + step : Math.ceil(now / step) * step - step);
+    inp.value = v; setQty(box.dataset.key, v); renderTotal();
+  } else if (e.target.closest("#stall-add")) {
+    const v = $("#s-stall").value; if (v === "") { $("#s-stall").focus(); return; }
+    const i = +v, ex = sim.stalls.find(s => s.i === i);
+    if (ex) ex.q += FLAT[i].o.ekor ? 1 : 50; else sim.stalls.push({i, q: defQty(FLAT[i])});
+    $("#s-stall").value = ""; renderSim();
+  }
+});
+simBox.addEventListener("change", e => {
+  if (e.target.id === "s-buffet") { sim.buffet = e.target.value; renderTotal(); }
+  else if (e.target.id === "s-coffee") { sim.coffee = e.target.value; renderTotal(); }
+  else if (e.target.matches(".step-n input")) { const box = e.target.closest(".step-n"), v = Math.max(+box.dataset.min, Math.round(+e.target.value || 0)); e.target.value = v; setQty(box.dataset.key, v); renderTotal(); }
+});
+/* angka boleh diketik bebas: total ikut berubah saat mengetik */
+simBox.addEventListener("input", e => {
+  if (e.target.matches(".step-n input")) {
+    const box = e.target.closest(".step-n"), v = Math.round(+e.target.value || 0);
+    if (v >= +box.dataset.min) { setQty(box.dataset.key, v); renderTotal(); }
+  } else if (e.target.id === "pk-n") {
+    const n = Math.round(+e.target.value || 0), msg = $("#pk-msg"), keys = Object.keys(PAKET).map(Number);
+    if (n < 1) { msg.textContent = ""; return; }
+    if (n > keys[keys.length - 1]) { msg.textContent = L("Di atas 1.200 tamu? Hubungi tim kami untuk penawaran khusus.", "More than 1,200 guests? Contact our team for a tailored quote."); return; }
+    sim.pk = keys.find(k => k >= n); msg.textContent = L("Paket terdekat: ", "Closest package: ") + sim.pk + " pax"; renderSim();
+  }
+});
+$("#sum-send").addEventListener("click", () => {
+  const r = calc(); if (!r.lines.length) { sim.mode === "custom" && $("#s-buffet").focus(); return; }
+  const pesan = L("Halo Sirih Gading Catering,\n\nSaya sudah mencoba simulasi pemesanan di website:\n\n", "Hello Sirih Gading Catering,\n\nI have tried the booking estimate on your website:\n\n") +
+    r.lines.map(l => "*" + l.label + "*\n" + l.detail + " = " + rp(l.amount)).join("\n\n") +
+    "\n\n*" + L("Perkiraan total", "Estimated total") + ":* " + rp(r.total) + "\n" + L("(belum termasuk transport dan service charge)", "(excluding transport and service charge)") +
+    L("\n\nMohon konfirmasi harga final dan ketersediaan tanggalnya.\n\nTerima kasih.", "\n\nCould you confirm the final price and date availability?\n\nThank you.");
+  window.open(wa(pesan), "_blank", "noopener");
+});
+renderSim();
+
 /* efek gulir: kata menyala, galeri mendatar, tulisan besar di footer */
 const lead = $(".intro .lead"), showSec = $(".show"), track = $(".show-track"), showBar = $(".show-bar i"), giant = $(".giant");
 const leadId = lead.textContent.trim(); let words = [];
@@ -1076,7 +1531,7 @@ const onScroll = () => {
   top_.classList.toggle("solid", y > 60 || sheet.classList.contains("open"));
   top_.classList.toggle("hide", y > last && y > 700 && !sheet.classList.contains("open"));
   bar.style.transform = "scaleX(" + (max > 0 ? y / max : 0) + ")";
-  fab.classList.toggle("show", y > vh * .7);
+  fab.classList.toggle("vis", y > vh * .7);
   scrollFx(vh);
   if (!calm && innerWidth > 860) pars.forEach(el => {
     const r = el.getBoundingClientRect();
@@ -1177,7 +1632,7 @@ if ("IntersectionObserver" in window) {
     if (!e.isIntersecting) return;
     links.forEach(a => a.getAttribute("href") === "#" + e.target.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
   }), {rootMargin: "-45% 0px -50% 0px"});
-  $$("#hero,#profile,#moments,#services,#menu,#venues,#gallery,#office,#contact").forEach(s => spy.observe(s));
+  $$("#hero,#profile,#moments,#services,#menu,#simulasi,#venues,#gallery,#office,#contact").forEach(s => spy.observe(s));
 } else $$(".rv,.cv,h2").forEach(el => el.classList.add("in"));
 
 /* dwibahasa: tombol ID / EN menukar semua teks tanpa memuat ulang halaman */
@@ -1186,7 +1641,7 @@ const norm = s => s.replace(/\s+/g, " ").trim();
 (() => {
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
   while ((n = w.nextNode())) {
-    if (n.parentElement.closest("script,style,.lead")) continue;
+    if (n.parentElement.closest("script,style,.lead,[data-dyn]")) continue;
     const k = norm(n.nodeValue);
     if (EN[k]) tn.push([n, n.nodeValue, n.nodeValue.replace(n.nodeValue.trim(), EN[k])]);
   }
@@ -1198,7 +1653,7 @@ const setLang = (l, simpan) => {
   tn.forEach(([n, a, b]) => n.nodeValue = en ? b : a);
   ta.forEach(([e, k, a, b]) => e.setAttribute(k, en ? b : a));
   document.title = en ? EN_META.title : titleId; metaDesc.content = en ? EN_META.desc : descId;
-  buildLead(); linkWa();
+  buildLead(); linkWa(); renderMenu(); renderSim();
   if (sheet.classList.contains("open")) mb.textContent = t("Tutup");
   $$(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   if (simpan) try { localStorage.setItem("sg-lang", lang); } catch (e) {}
