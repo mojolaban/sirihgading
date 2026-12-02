@@ -404,7 +404,8 @@ footer .brand img{height:84px;margin-left:-8px}
 
 /* foto venue berganti otomatis */
 .venue .shot{position:relative}
-.venue .shot img{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease,transform 2s var(--ease)}
+.venue .shot img{position:absolute;inset:0;opacity:0}
+.js .venue .shot img{transition:opacity 2.6s ease-in-out,transform 2s var(--ease)}
 .venue .shot img.on{opacity:1}
 .vdots{position:absolute;left:16px;bottom:16px;z-index:3;display:flex;gap:6px}
 .vdots i{width:18px;height:1px;background:rgba(255,255,255,.5);transition:width .6s var(--ease),background .6s}
@@ -1690,7 +1691,7 @@ if (!calm) $$(".venue").forEach((v, n) => {
     const imgs = $$(".shot img", v).filter(i => !i.classList.contains("broken")); if (imgs.length < 2) return;
     const all = $$(".shot img", v); all.forEach(i => i.classList.remove("on"));
     k = (k + 1) % imgs.length; imgs[k].classList.add("on"); dots.forEach((d, j) => d.classList.toggle("on", j === all.indexOf(imgs[k])));
-  }, 4600), n * 1300);
+  }, 8000), n * 2600);
 });
 
 /* formulir -> WhatsApp, dengan pesan yang rapi dibaca */
