@@ -52,7 +52,7 @@ p{margin:0 0 1em}
 :focus-visible{outline:1px solid var(--emas);outline-offset:5px}
 ::selection{background:var(--marun);color:var(--gading)}
 .wrap{max-width:1360px;margin:0 auto;padding:0 var(--pad)}
-.band{padding:clamp(80px,11vw,170px) 0}
+.band{padding:clamp(60px,7vw,108px) 0}
 .muted{color:var(--abu)}
 .caps{font:400 .72rem/1 var(--body);letter-spacing:.22em;text-transform:uppercase}
 .it{font:italic 300 1.35rem/1.4 var(--display);color:var(--marun)}
@@ -176,7 +176,7 @@ main,footer{transition:opacity .26s}
 .intro{text-align:center}
 .intro .lead{font:300 clamp(1.7rem,3.2vw,2.9rem)/1.3 var(--display);max-width:24ch;margin:18px auto 0;text-wrap:balance}
 .intro .lead span{transition:opacity .35s}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);max-width:980px;margin:clamp(56px,7vw,96px) auto 0;border-top:1px solid var(--garis);border-bottom:1px solid var(--garis)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);max-width:980px;margin:clamp(36px,4.6vw,60px) auto 0;border-top:1px solid var(--garis);border-bottom:1px solid var(--garis)}
 .facts div{padding:34px 16px}
 .facts div+div{border-left:1px solid var(--garis)}
 .facts b{display:block;font:300 2.3rem/1 var(--display);color:var(--marun);margin-bottom:12px}
@@ -194,7 +194,7 @@ main,footer{transition:opacity .26s}
 .profile .more{margin-top:20px}
 @media (max-width:860px){.profile .wrap{grid-template-columns:1fr}}
 
-.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 48px;margin-bottom:clamp(40px,5.5vw,76px)}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 48px;margin-bottom:clamp(28px,3.6vw,52px)}
 .sec-head p{margin:0;max-width:40ch}
 
 /* momen pilihan: galeri yang bergeser mendatar saat digulir */
@@ -277,10 +277,10 @@ main,footer{transition:opacity .26s}
 
 /* our menu: tab dan daftar harga */
 .menu .wrap{display:block}
-.menu-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 48px;margin-bottom:clamp(28px,4vw,48px)}
+.menu-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 48px;margin-bottom:clamp(20px,2.6vw,34px)}
 .menu-top h2{margin:10px 0 0}
 .menu-top>p{margin:0;max-width:40ch;opacity:.82}
-.tabs{display:flex;flex-wrap:wrap;gap:4px 38px;border-bottom:1px solid rgba(250,247,242,.22);margin-bottom:clamp(32px,4vw,56px)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px 38px;border-bottom:1px solid rgba(250,247,242,.22);margin-bottom:clamp(26px,3.2vw,44px)}
 .tabs button{background:none;border:0;border-bottom:1px solid transparent;margin-bottom:-1px;color:inherit;opacity:.6;padding:16px 0;cursor:pointer;transition:opacity .3s,color .3s,border-color .3s}
 .tabs button:hover{opacity:1}
 .tabs button[aria-selected="true"]{opacity:1;color:var(--emas-muda)}
@@ -394,7 +394,7 @@ footer .brand img{height:84px;margin-left:-8px}
 
 /* venues */
 .venues{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.6vw,40px)}
-.venue:nth-child(2){margin-top:clamp(0px,6vw,90px)}
+.venue:nth-child(2){margin-top:clamp(0px,3.6vw,52px)}
 .venue .shot{display:block;aspect-ratio:3/4;background:var(--pasir);margin-bottom:26px}
 .venue .shot img{width:100%;height:100%;object-fit:cover}
 .venue .loc{margin:12px 0 14px;color:var(--emas)}
@@ -402,13 +402,59 @@ footer .brand img{height:84px;margin-left:-8px}
 .venue .more{margin-top:8px}
 @media (max-width:860px){.venues{grid-template-columns:1fr;max-width:460px}.venue:nth-child(2){margin-top:0}}
 
+/* foto venue berganti otomatis */
+.venue .shot{position:relative}
+.venue .shot img{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease,transform 2s var(--ease)}
+.venue .shot img.on{opacity:1}
+.vdots{position:absolute;left:16px;bottom:16px;z-index:3;display:flex;gap:6px}
+.vdots i{width:18px;height:1px;background:rgba(255,255,255,.5);transition:width .6s var(--ease),background .6s}
+.vdots i.on{width:34px;background:#fff}
+img.broken{visibility:hidden}
+
+/* simulasi: efek */
+.sim-steps{list-style:none;margin:0 0 clamp(30px,4vw,52px);padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,3vw,48px)}
+.sim-steps li{position:relative;padding-top:18px;border-top:1px solid var(--garis);display:flex;gap:14px;align-items:baseline}
+.sim-steps li::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:var(--marun);transform:scaleX(0);transform-origin:left;transition:transform 1.4s var(--ease) .3s}
+.sim-steps li.in::before{transform:scaleX(.28)}
+.sim-steps b{font:300 1.7rem/1 var(--display);color:var(--emas)}
+@media (max-width:700px){.sim-steps{grid-template-columns:1fr;gap:0}.sim-steps li{padding:14px 0}}
+.seg{position:relative}
+.seg .thumb{position:absolute;left:0;top:4px;height:0;background:var(--marun);transition:transform .65s var(--ease),width .65s var(--ease),top .65s var(--ease)}
+.seg button{position:relative;z-index:1}
+.sim .seg button[aria-pressed="true"]{background:none;color:var(--gading)}
+#sim-paket,#sim-custom{animation:fadeup .7s var(--ease) both}
+.pk>div{animation:fadeup .7s var(--ease) both}
+.pk>div:nth-child(2){animation-delay:.09s}
+.pk>div:nth-child(3){animation-delay:.18s}
+.chips button{transition:background .35s,color .35s,border-color .35s,transform .25s var(--ease)}
+.chips button:active{transform:scale(.93)}
+.sum{overflow:hidden}
+.sum::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,70%) var(--my,10%),rgba(229,207,169,.16),transparent 62%);pointer-events:none}
+.sum::after{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:var(--emas-muda);transform-origin:left;transition:transform 1.8s var(--ease) .4s}
+.js .sum:not(.in)::after{transform:scaleX(0)}
+.sum>*{position:relative;z-index:1}
+.sum .ghost{position:absolute;z-index:0;right:-.08em;top:-.2em;font:italic 300 clamp(9rem,15vw,14rem)/1 var(--display);color:transparent;-webkit-text-stroke:1px rgba(229,207,169,.13);animation:float 9s ease-in-out infinite alternate;pointer-events:none;user-select:none}
+@keyframes float{to{transform:translateY(22px) rotate(-3deg)}}
+.sum .lines li.new{animation:lineIn .7s var(--ease) both}
+@keyframes lineIn{from{opacity:0;transform:translateX(22px)}}
+.sum .lines b.chg{animation:flash 1.1s ease-out}
+@keyframes flash{0%{color:var(--emas-muda);text-shadow:0 0 18px rgba(229,207,169,.6)}}
+#sum-total{display:inline-block;transform-origin:right center}
+#sum-total.bump{animation:bump .7s var(--ease)}
+@keyframes bump{35%{transform:scale(1.06);text-shadow:0 0 30px rgba(229,207,169,.55)}}
+.meter{height:2px;background:rgba(250,247,242,.16);margin:16px 0 8px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--emas-muda);transform:scaleX(0);transform-origin:left;transition:transform 1s var(--ease)}
+#sum-meter small{font-size:.86rem;opacity:.78}
+.sum .btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:38%;background:linear-gradient(100deg,transparent,rgba(103,38,38,.16),transparent);animation:shine 5s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+
 /* tirai pembuka foto */
 .cv{position:relative;overflow:hidden}
 .js .cv::after{content:"";position:absolute;inset:0;z-index:2;background:var(--cv,var(--gading));transform-origin:top;transition:transform 1.4s var(--ease)}
 .js .cv img{transform:scale(1.2);transition:transform 2s var(--ease)}
 .js .cv.in::after{transform:scaleY(0)}
 .js .cv.in img{transform:scale(1)}
-.js .venue:hover .cv.in img{transform:scale(1.06)}
+.js .venue:hover .cv.in img{transform:scale(1.05)}
 
 /* gallery */
 .gallery{background:var(--pasir)}
@@ -481,7 +527,7 @@ input::placeholder{color:rgba(250,247,242,.4)}
 form .btn{justify-self:start;margin-top:10px}
 .sent{margin:0;color:var(--emas-muda);font:italic 300 1.2rem/1.4 var(--display)}
 /* blok kemitraan: sengaja dibedakan dari area pelanggan */
-.partner{position:relative;overflow:hidden;margin-top:clamp(80px,10vw,140px);padding:clamp(30px,4.4vw,64px);display:grid;grid-template-columns:.95fr 1.2fr auto;gap:clamp(24px,4vw,64px);align-items:center;
+.partner{position:relative;overflow:hidden;margin-top:clamp(52px,6vw,88px);padding:clamp(30px,4.4vw,64px);display:grid;grid-template-columns:.95fr 1.2fr auto;gap:clamp(24px,4vw,64px);align-items:center;
   background:linear-gradient(var(--emas-muda),var(--emas-muda)) left top/100% 1px no-repeat,linear-gradient(var(--emas-muda),var(--emas-muda)) right top/1px 100% no-repeat,linear-gradient(var(--emas-muda),var(--emas-muda)) right bottom/100% 1px no-repeat,linear-gradient(var(--emas-muda),var(--emas-muda)) left bottom/1px 100% no-repeat,rgba(250,247,242,.04)}
 /* garis emas menggambar dirinya mengelilingi kotak saat masuk layar */
 .js .partner.rv{transition:opacity 1.2s var(--ease),transform 1.2s var(--ease),background-size 2s var(--ease) .35s}
@@ -576,7 +622,7 @@ footer{overflow:hidden}
   .js h2 .hl>span{transform:none;transition:none}
   .js .step::before{transform:none;transition:none}
   .cur{display:none}
-  .menu::before,.partner .ghost,.mcard,.mgroup,.sgroup{animation:none}
+  .menu::before,.partner .ghost,.mcard,.mgroup,.sgroup,.sum .ghost,.sum .btn::after,#sim-paket,#sim-custom,.pk>div{animation:none}
   .js .partner .tags li{opacity:1;transform:none}
   .js .partner:not(.in){background-size:100% 1px,1px 100%,100% 1px,1px 100%,auto}
 }
@@ -726,7 +772,7 @@ footer{overflow:hidden}
     <div class="tiles rv">
       <article class="tile-s" tabindex="0"><img src="images/w-sparkler.jpg" alt="" loading="lazy"><div><span class="n caps">Wedding</span><h3>All-in wedding package</h3><p>Katering, dekorasi custom, dan venue dalam satu paket.</p></div></article>
       <article class="tile-s" tabindex="0"><img src="images/food.jpg" alt="" loading="lazy"><div><span class="n caps">Catering</span><h3>Wedding catering</h3><p>Buffet dan food stall untuk resepsi di venue pilihan Anda.</p></div></article>
-      <article class="tile-s" tabindex="0"><img src="images/w-akad.jpg" alt="" loading="lazy"><div><span class="n caps">Akad</span><h3>Akad nikah</h3><p>Paket akad, termasuk di Masjid Istiqlal.</p></div></article>
+      <article class="tile-s" tabindex="0"><img src="images/w-corridor.jpg" alt="" loading="lazy"><div><span class="n caps">Akad</span><h3>Akad nikah</h3><p>Paket akad, termasuk di Masjid Istiqlal.</p></div></article>
       <article class="tile-s" tabindex="0"><img src="images/corp-iff.jpg" alt="" loading="lazy"><div><span class="n caps">Corporate</span><h3>Corporate event</h3><p>Katering dan venue untuk pameran, gathering, dan perayaan kantor.</p></div></article>
     </div>
   </div>
@@ -768,10 +814,15 @@ footer{overflow:hidden}
       <div><p class="it">Simulasi pemesanan</p><h2>Hitung perkiraan biaya acara Anda</h2></div>
       <p class="muted">Pilih paket catering atau susun sendiri menunya. Angka di sini adalah perkiraan awal, belum termasuk transport dan service charge.</p>
     </div>
+    <ol class="sim-steps">
+      <li class="rv"><b>01</b><span>Pilih paket atau susun sendiri</span></li>
+      <li class="rv"><b>02</b><span>Atur jumlah tamu dan porsi</span></li>
+      <li class="rv"><b>03</b><span>Kirim rinciannya ke WhatsApp</span></li>
+    </ol>
     <div class="sim-grid">
       <div class="rv">
         <div class="seg caps" role="group" aria-label="Jenis pemesanan">
-          <button type="button" data-mode="paket" aria-pressed="true">Paket catering</button><button type="button" data-mode="custom" aria-pressed="false">Susun sendiri</button>
+          <i class="thumb"></i><button type="button" data-mode="paket" aria-pressed="true">Paket catering</button><button type="button" data-mode="custom" aria-pressed="false">Susun sendiri</button>
         </div>
         <div id="sim-paket">
           <div class="fld"><span class="caps">Jumlah tamu</span><div class="chips" id="pk-chips" data-dyn></div>
@@ -790,10 +841,12 @@ footer{overflow:hidden}
           <p class="hint">Harga food stall berlaku untuk minimal 150 porsi per item; 100–149 porsi dikenakan tambahan Rp 5.000 per porsi.</p>
         </div>
       </div>
-      <aside class="sum rv" aria-live="polite">
+      <aside class="sum rv" aria-live="polite" data-spot>
+        <span class="ghost" aria-hidden="true">Rp</span>
         <p class="it">Perkiraan biaya</p>
         <ul class="lines" id="sum-lines" data-dyn></ul>
         <div class="tot"><span class="caps">Perkiraan total</span><b id="sum-total" data-dyn>Rp 0</b></div>
+        <div id="sum-meter" hidden><div class="meter"><i></i></div><small id="sum-meter-t" data-dyn></small></div>
         <ul class="warn" id="sum-warn" data-dyn></ul>
         <p class="fine">Belum termasuk transport dan service charge, serta pajak bila ada. Harga dapat berubah sewaktu-waktu; angka final dikonfirmasi tim reservasi kami.</p>
         <button type="button" class="btn btn-light" id="sum-send"><svg><use href="#wa"/></svg>Kirim simulasi lewat WhatsApp</button>
@@ -810,7 +863,7 @@ footer{overflow:hidden}
     </div>
     <div class="venues">
       <article class="venue">
-        <a class="shot cv" href="https://www.instagram.com/cibis_thegallery/" target="_blank" rel="noopener" tabindex="-1"><img src="images/venue-cibis.jpg" alt="Interior glass pavilion The Gallery CIBIS Park" loading="lazy"></a>
+        <a class="shot cv" href="https://www.instagram.com/cibis_thegallery/" target="_blank" rel="noopener" tabindex="-1"><img class="on" src="images/venue-cibis.jpg" alt="Interior glass pavilion The Gallery CIBIS Park" loading="lazy"><img src="images/cibis-wide.jpg" alt="Glass pavilion The Gallery CIBIS Park" loading="lazy"><img src="images/cibis-garden.jpg" alt="Taman The Gallery CIBIS Park" loading="lazy"><span class="vdots" aria-hidden="true"><i class="on"></i><i></i><i></i></span></a>
         <div class="rv">
           <h3>The Gallery, CIBIS Park</h3>
           <div class="loc caps">TB Simatupang, Jakarta Selatan</div>
@@ -819,7 +872,7 @@ footer{overflow:hidden}
         </div>
       </article>
       <article class="venue">
-        <a class="shot cv" href="https://www.instagram.com/niwa.prive/" target="_blank" rel="noopener" tabindex="-1"><img src="images/venue-niwa.jpg" alt="Lorong berlengkung NIWA Privé" loading="lazy"></a>
+        <a class="shot cv" href="https://www.instagram.com/niwa.prive/" target="_blank" rel="noopener" tabindex="-1"><img class="on" src="images/venue-niwa.jpg" alt="Lorong berlengkung NIWA Privé" loading="lazy"><img src="images/niwa-hall.jpg" alt="Aula utama NIWA Privé" loading="lazy"><img src="images/niwa-mezz.jpg" alt="Mezanin NIWA Privé" loading="lazy"><img src="images/niwa-facade.jpg" alt="Fasad NIWA Privé" loading="lazy"><span class="vdots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span></a>
         <div class="rv">
           <h3>NIWA Privé</h3>
           <div class="loc caps">Jakarta</div>
@@ -828,7 +881,7 @@ footer{overflow:hidden}
         </div>
       </article>
       <article class="venue">
-        <a class="shot cv" href="https://www.instagram.com/azilavilla/" target="_blank" rel="noopener" tabindex="-1"><img src="images/venue-azila.jpg" alt="Villa Azila dengan kolam renang dilihat dari atas" loading="lazy"></a>
+        <a class="shot cv" href="https://www.instagram.com/azilavilla/" target="_blank" rel="noopener" tabindex="-1"><img class="on" src="images/venue-azila.jpg" alt="Villa Azila dan kolam renangnya" loading="lazy"><img src="images/azila-aerial.jpg" alt="Taman dan kolam Villa Azila" loading="lazy"><img src="images/azila-garden.jpg" alt="Halaman Villa Azila" loading="lazy"><span class="vdots" aria-hidden="true"><i class="on"></i><i></i><i></i></span></a>
         <div class="rv">
           <h3>Villa Azila</h3>
           <div class="loc caps">Cipayung, Jakarta Timur</div>
@@ -848,6 +901,7 @@ footer{overflow:hidden}
         <button class="caps" data-f="all" aria-pressed="true">Semua</button>
         <button class="caps" data-f="wedding" aria-pressed="false">Wedding</button>
         <button class="caps" data-f="corporate" aria-pressed="false">Corporate event</button>
+        <button class="caps" data-f="venue" aria-pressed="false">Venue</button>
         <button class="caps" data-f="others" aria-pressed="false">Others</button>
       </div>
     </div>
@@ -875,7 +929,7 @@ footer{overflow:hidden}
         </div>
       </article>
       <article class="o-card rv">
-        <div class="ph cv"><img src="images/venue-azila.jpg" alt="Azila Villa" loading="lazy"></div>
+        <div class="ph cv"><img src="images/azila-garden.jpg" alt="Azila Villa" loading="lazy"></div>
         <div class="o-body">
           <p class="it">Jakarta Timur</p>
           <h3>Azila Villa</h3>
@@ -996,20 +1050,23 @@ const CONFIG = {
   // cat: wedding | corporate | others
   gallery: [
     {src:"images/w-bride.jpg",      cat:"wedding",   alt:"Pengantin wanita berkerudung renda"},
+    {src:"images/niwa-hall.jpg",    cat:"venue",     alt:"Aula utama NIWA Privé"},
     {src:"images/w-corridor.jpg",   cat:"wedding",   alt:"Lorong bunga menuju pelaminan"},
     {src:"images/corp-iff.jpg",     cat:"corporate", alt:"Pameran di The Gallery CIBIS Park"},
+    {src:"images/azila-front.jpg",  cat:"venue",     alt:"Villa Azila dan kolam renangnya"},
     {src:"images/w-sparkler.jpg",   cat:"wedding",   alt:"Pengantin berjalan di antara kembang api"},
+    {src:"images/cibis-hall.jpg",   cat:"venue",     alt:"Glass pavilion The Gallery CIBIS Park"},
     {src:"images/w-blue.jpg",       cat:"wedding",   alt:"Pengantin di depan dinding bunga biru"},
     {src:"images/food.jpg",         cat:"others",    alt:"Hidangan buffet"},
+    {src:"images/niwa-arches.jpg",  cat:"venue",     alt:"Lorong berlengkung NIWA Privé"},
     {src:"images/w-white.jpg",      cat:"wedding",   alt:"Pelaminan bunga putih"},
+    {src:"images/azila-aerial.jpg", cat:"venue",     alt:"Taman dan kolam Villa Azila"},
     {src:"images/w-niwa-bride.jpg", cat:"wedding",   alt:"Potret pengantin wanita bergaun renda"},
     {src:"images/menu.jpg",         cat:"corporate", alt:"Hidangan Nusantara untuk acara perusahaan"},
-    {src:"images/w-akad.jpg",       cat:"wedding",   alt:"Akad nikah dengan dekorasi bunga biru"},
-    {src:"images/w-garden.jpg",     cat:"wedding",   alt:"Dekorasi penyambutan tamu"},
-    {src:"images/cibis-hall.jpg",   cat:"others",    alt:"Glass pavilion The Gallery CIBIS Park"},
-    {src:"images/niwa-arches.jpg",  cat:"others",    alt:"Lorong berlengkung NIWA Privé"},
-    {src:"images/niwa-facade.jpg",  cat:"others",    alt:"Fasad NIWA Privé"},
-    {src:"images/w-marun.jpg",      cat:"wedding",   alt:"Pelaminan bernuansa marun"}
+    {src:"images/cibis-garden.jpg", cat:"venue",     alt:"Taman The Gallery CIBIS Park"},
+    {src:"images/niwa-mezz.jpg",    cat:"venue",     alt:"Mezanin NIWA Privé"},
+    {src:"images/azila-garden.jpg", cat:"venue",     alt:"Halaman Villa Azila"},
+    {src:"images/niwa-facade.jpg",  cat:"venue",     alt:"Fasad NIWA Privé"}
   ]
 };
 /* ====== AKHIR DATA ====== */
@@ -1018,6 +1075,15 @@ const CONFIG = {
    Kiri: teks Indonesia persis seperti di halaman. Kanan: versi Inggrisnya.
    Teks yang tidak ada di daftar ini tampil sama di kedua bahasa. */
 const EN = {
+  "Pilih paket atau susun sendiri": "Choose a package or build your own",
+  "Atur jumlah tamu dan porsi": "Set your guests and portions",
+  "Kirim rinciannya ke WhatsApp": "Send the breakdown to WhatsApp",
+  "Taman The Gallery CIBIS Park": "The garden at The Gallery CIBIS Park",
+  "Aula utama NIWA Privé": "The main hall at NIWA Privé",
+  "Mezanin NIWA Privé": "The mezzanine at NIWA Privé",
+  "Villa Azila dan kolam renangnya": "Villa Azila and its pool",
+  "Taman dan kolam Villa Azila": "The garden and pool at Villa Azila",
+  "Halaman Villa Azila": "The lawn at Villa Azila",
   "Kolaborasi brand": "Brand collaborations",
   "Atau ketik jumlah tamu Anda": "Or type your guest count",
   "Ketik jumlah sendiri di kotak angka, atau pakai tombol − dan + untuk menambah dan mengurangi per 50.": "Type any quantity in the number box, or use the − and + buttons to go up or down by 50.",
@@ -1373,8 +1439,8 @@ menuPanel.addEventListener("click", e => {
   sim.mode = "custom"; renderSim();
   toast(esc(FLAT[i].n) + L(" masuk ke simulasi.", " added to your estimate.") + ' <a href="#simulasi">' + L("Lihat simulasi", "View estimate") + "</a>");
 });
-addEventListener("resize", moveInk);
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveInk);
+addEventListener("resize", () => { moveInk(); moveThumb(); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { moveInk(); moveThumb(); });
 /* sorotan cahaya mengikuti kursor pada kartu menu dan kotak partnership */
 addEventListener("mousemove", e => { const c = e.target.closest && e.target.closest(".mcard,[data-spot]"); if (c) { const r = c.getBoundingClientRect(); c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px"); } }, {passive: true});
 renderMenu();
@@ -1401,29 +1467,41 @@ const calc = () => {
       const it = FLAT[s.i], u = unitPrice(it, s.q), unit = it.o.ekor ? L(" ekor", s.q > 1 ? " goats" : " goat") : L(" porsi", " portions");
       add(it.n, s.q + unit + " × " + rp(u) + (u !== it.p ? L(" (harga di bawah minimum)", " (below-minimum price)") : ""), s.q * u);
     });
-    if (total > 0 && total < MIN_NONPAKET) warn.push(L("Minimum pemesanan non-paket adalah " + rp(MIN_NONPAKET) + ".", "The minimum non-package order is " + rp(MIN_NONPAKET) + "."));
   }
   return {lines, warn, total};
 };
 const stepper = (v, min, step, key) => '<span class="step-n" data-key="' + key + '" data-min="' + min + '" data-step="' + step + '"><button type="button" data-d="-1" aria-label="' + L("Kurangi", "Decrease") +
   '">−</button><input type="number" inputmode="numeric" value="' + v + '" min="' + min + '" aria-label="' + L("Jumlah", "Quantity") + '"><button type="button" data-d="1" aria-label="' + L("Tambah", "Increase") + '">+</button></span>';
-let shown = 0, anim = 0;
+let shown = 0, anim = 0, prevLines = {}, lastTotal = -1;
 const renderTotal = () => {
-  const r = calc(), box = $("#sum-total"), from = shown, to = r.total, t0 = performance.now();
-  $("#sum-lines").innerHTML = r.lines.length ? r.lines.map(l => "<li><span>" + esc(l.label) + "<small>" + esc(l.detail) + "</small></span><b>" + rp(l.amount) + "</b></li>").join("")
-    : '<li class="empty">' + L("Belum ada pilihan. Mulai dengan memilih buffet, coffee break, atau food stall.", "Nothing selected yet. Start by choosing a buffet, coffee break, or food stall.") + "</li>";
+  const r = calc(), box = $("#sum-total"), from = shown, to = r.total, t0 = performance.now(), next = {};
+  /* baris baru meluncur masuk; angka yang berubah berkilau sebentar */
+  $("#sum-lines").innerHTML = r.lines.length ? r.lines.map(l => {
+    next[l.label] = l.amount; const baru = !(l.label in prevLines), ubah = !baru && prevLines[l.label] !== l.amount;
+    return "<li" + (baru ? ' class="new"' : "") + "><span>" + esc(l.label) + "<small>" + esc(l.detail) + "</small></span><b" + (ubah ? ' class="chg"' : "") + ">" + rp(l.amount) + "</b></li>";
+  }).join("") : '<li class="empty">' + L("Belum ada pilihan. Mulai dengan memilih buffet, coffee break, atau food stall.", "Nothing selected yet. Start by choosing a buffet, coffee break, or food stall.") + "</li>";
+  prevLines = next;
   $("#sum-warn").innerHTML = r.warn.map(w => "<li>" + w + "</li>").join("");
+  const m = $("#sum-meter"); m.hidden = sim.mode !== "custom";
+  if (!m.hidden) {
+    const pr = Math.min(1, r.total / MIN_NONPAKET);
+    $("i", m).style.transform = "scaleX(" + pr + ")";
+    $("#sum-meter-t").textContent = pr >= 1 ? L("Minimum pemesanan non-paket terpenuhi.", "Minimum non-package order reached.") : L("Menuju minimum pemesanan non-paket ", "Towards the minimum non-package order of ") + rp(MIN_NONPAKET) + ".";
+  }
+  if (to !== lastTotal && lastTotal >= 0 && !calm) { box.classList.remove("bump"); void box.offsetWidth; box.classList.add("bump"); }
+  lastTotal = to;
   cancelAnimationFrame(anim);
   if (calm) { shown = to; box.textContent = rp(to); return; }
   (function tick(now) { const p = Math.min(1, (now - t0) / 500), e = 1 - Math.pow(1 - p, 3); shown = from + (to - from) * e; box.textContent = rp(shown); if (p < 1) anim = requestAnimationFrame(tick); })(t0);
 };
+const moveThumb = () => { const s = $('.seg [aria-pressed="true"]'), th = $(".seg .thumb"); if (s && th) { th.style.width = s.offsetWidth + "px"; th.style.height = s.offsetHeight + "px"; th.style.top = s.offsetTop + "px"; th.style.transform = "translateX(" + s.offsetLeft + "px)"; } };
 const renderSim = () => {
-  $$(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === sim.mode));
+  $$(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === sim.mode)); moveThumb();
   $("#sim-paket").hidden = sim.mode !== "paket"; $("#sim-custom").hidden = sim.mode !== "custom";
   $("#pk-chips").innerHTML = Object.keys(PAKET).map(k => '<button type="button" data-pk="' + k + '" aria-pressed="' + (+k === sim.pk) + '">' + k + "</button>").join("");
   const k = PAKET[sim.pk];
   $("#pk-detail").innerHTML =
-    "<div><h4>Fullset Buffet " + k.b + "</h4><ul><li>" + k.reg + L(" pax reguler", " regular pax") + "</li>" + (k.vip ? "<li>" + k.vip + " pax VIP</li>" : "") + "<li>" + rp(k.p) + "</li></ul></div>" +
+    "<div><h4>Fullset Buffet " + k.b + "</h4><ul><li>" + k.reg + L(" pax reguler", " regular pax") + "</li>" + (k.vip ? "<li>" + k.vip + " pax VIP</li>" : "") + "<li>" + rp(k.p) + "</li><li>≈ " + rp(k.p / sim.pk) + " / pax</li></ul></div>" +
     "<div><h4>Food stall</h4><ul>" + k.stall.map(s => "<li>" + k.porsi + L(" porsi ", " portions of ") + s + "</li>").join("") + "</ul></div>" +
     "<div><h4>Bonus</h4><ul>" + (k.bonus.length ? k.bonus.map(b => "<li>" + L(...BONUS[b]) + "</li>").join("") : "<li>–</li>") + "</ul></div>";
   $("#s-buffet").innerHTML = '<option value="">' + L("Tanpa buffet", "No buffet") + "</option>" + Object.keys(BUFFET).map(b => '<option value="' + b + '"' + (sim.buffet === b ? " selected" : "") + ">Fullset Buffet " + b + " · " + rp(BUFFET[b].p) + "/pax</option>").join("");
@@ -1446,6 +1524,7 @@ simBox.addEventListener("click", e => {
     const now = +inp.value || 0, dir = +d.dataset.d;
     const v = Math.max(min, dir > 0 ? Math.floor(now / step) * step + step : Math.ceil(now / step) * step - step);
     inp.value = v; setQty(box.dataset.key, v); renderTotal();
+    if (inp.animate && !calm) inp.animate([{transform: "scale(1.3)", color: "#672626"}, {transform: "scale(1)"}], {duration: 380, easing: "cubic-bezier(.2,.7,.2,1)"});
   } else if (e.target.closest("#stall-add")) {
     const v = $("#s-stall").value; if (v === "") { $("#s-stall").focus(); return; }
     const i = +v, ex = sim.stalls.find(s => s.i === i);
@@ -1595,6 +1674,24 @@ addEventListener("keydown", e => {
 let sx = null;
 lb.addEventListener("touchstart", e => sx = e.touches[0].clientX, {passive: true});
 lb.addEventListener("touchend", e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); sx = null; });
+
+/* gambar yang gagal dimuat disembunyikan; logo diganti tulisan */
+addEventListener("error", e => {
+  const i = e.target; if (!i || i.tagName !== "IMG") return;
+  i.classList.add("broken");
+  const br = i.closest(".brand"); if (br && !br.dataset.txt) { br.dataset.txt = 1; br.innerHTML = "<b>Sirih Gading</b><span>Catering Service</span>"; }
+}, true);
+
+/* foto venue berganti otomatis saat kartunya terlihat */
+if (!calm) $$(".venue").forEach((v, n) => {
+  const dots = $$(".vdots i", v); let k = 0;
+  setTimeout(() => setInterval(() => {
+    const r = v.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+    const imgs = $$(".shot img", v).filter(i => !i.classList.contains("broken")); if (imgs.length < 2) return;
+    const all = $$(".shot img", v); all.forEach(i => i.classList.remove("on"));
+    k = (k + 1) % imgs.length; imgs[k].classList.add("on"); dots.forEach((d, j) => d.classList.toggle("on", j === all.indexOf(imgs[k])));
+  }, 4600), n * 1300);
+});
 
 /* formulir -> WhatsApp, dengan pesan yang rapi dibaca */
 const form = $("#waform"), tgl = form.elements.tanggal;
